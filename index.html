@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NABILA LIVE CALL</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .action-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            80%, 100% { transform: scale(2); opacity: 0; }
+        }
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: currentColor;
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        .nabila-banner {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 24px 12px 18px;
+            border-radius: 22px;
+            background: radial-gradient(
+                circle at center, #541078, #16051f 65%, #050008
+            );
+            color: white;
+            font-family: 'Inter', Arial, sans-serif;
+            border: 1px solid rgba(255, 101, 237, 0.28);
+            animation: breath 4s infinite alternate;
+        }
+        .nabila-banner.paused,
+        .nabila-banner.paused .glow,
+        .nabila-banner.paused h1,
+        .nabila-banner.paused .live,
+        .nabila-banner.paused h2 {
+            animation-play-state: paused !important;
+        }
+        .glow {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: #ff00dd;
+            filter: blur(85px);
+            top: 20%;
+            left: 30%;
+            animation: move 5s infinite alternate;
+            pointer-events: none;
+        }
+        .crown {
+            position: relative;
+            color: gold;
+            font-size: 36px;
+            line-height: 1.05;
+            text-shadow: 0 0 20px gold;
+        }
+        .nabila-banner h1 {
+            position: relative;
+            font-size: clamp(30px, 8vw, 44px);
+            font-weight: 1000;
+            line-height: 1.08;
+            letter-spacing: 5px;
+            background: linear-gradient(
+                90deg, #fff, #ff65ed, #fff4a0, #fff
+            );
+            background-size: 300%;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+            text-shadow: 0 0 25px #ff00cc55;
+            margin-top: 2px;
+        }
+        .live {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff0055, #9900ff);
+            padding: 4px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 0 25px #ff00cc;
+            animation: pulse 1.5s infinite;
+            margin-top: 8px;
+        }
+        .nabila-banner h2 {
+            position: relative;
+            font-size: 26px;
+            line-height: 1.25;
+            color: #ffd66b;
+            text-shadow: 0 0 20px #ff9d00;
+            animation: float 2s infinite alternate;
+            margin-top: 6px;
+        }
+        .nabila-banner p {
+            position: relative;
+            letter-spacing: 2.5px;
+            font-size: 11px;
+            margin-top: 4px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        .line {
+            position: relative;
+            width: 65%;
+            height: 3px;
+            margin: 12px auto 0;
+            background: linear-gradient(90deg, transparent, #ff00e6, gold, transparent);
+            box-shadow: 0 0 15px #ff00e6;
+        }
+
+        @keyframes shine { to { background-position: 300%; } }
+        @keyframes pulse { 50% { transform: scale(1.07); box-shadow: 0 0 35px #ff00dd; } }
+        @keyframes float { to { transform: translateY(-9px); } }
+        @keyframes move { to { transform: translate(120px, 40px); } }
+        @keyframes breath { to { box-shadow: 0 0 30px #a000ff; } }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+    </style>
+</head>
+<body class="flex items-center justify-center p-2 sm:p-4 min-h-screen">
+
+    <!-- Main Mobile App Container -->
+    <div class="w-full max-w-md glass-card rounded-3xl overflow-hidden relative flex flex-col h-[92vh] sm:h-[720px] max-h-[800px]">
+
+        <!-- 1. TOP HEADER -->
+        <header class="px-5 py-3.5 flex items-center justify-between border-b border-white/10 bg-black/25 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-violet-600 p-0.5 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                    <img src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/3af3981c-4dc5-4313-8076-73489f6a2662.png"
+                         alt="NABILA LIVE CALL Logo"
+                         class="w-full h-full object-cover rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <i class="fa-solid fa-video text-white text-sm hidden"></i>
+                </div>
+                <h1 id="activeBrandTitle" class="text-base sm:text-lg font-bold tracking-wider bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
+                    NABILA LIVE CALL
+                </h1>
+            </div>
+
+            <!-- Live Status Pill Badge -->
+            <div id="statusBadge" class="flex items-center gap-2 bg-green-500/20 border border-green-500/30 px-2.5 py-1 rounded-full shrink-0 text-green-300">
+                <span id="statusDot" class="relative w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+                <span id="statusText" class="text-xs font-medium">অনলাইন</span>
+            </div>
+        </header>
+
+        <!-- Dynamic Live Notice Banner -->
+        <div id="liveNoticeBar" class="hidden px-4 py-2 bg-gradient-to-r from-amber-500/25 via-pink-500/25 to-purple-600/25 border-b border-amber-400/30 flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-bullhorn text-amber-300 text-xs shrink-0"></i>
+            <p id="liveNoticeText" class="text-xs text-amber-100 font-medium leading-snug"></p>
+        </div>
+
+        <!-- Blocked User / Device Screen -->
+        <div id="blockedScreen" class="hidden flex-1 p-6 flex flex-col items-center justify-center text-center bg-slate-950/90">
+            <div class="w-16 h-16 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl mb-4">
+                <i class="fa-solid fa-ban"></i>
+            </div>
+            <h2 class="text-lg font-bold text-white mb-1">অ্যাক্সেস সীমিত করা হয়েছে</h2>
+            <p class="text-xs text-red-200/80 max-w-xs leading-relaxed mb-3">
+                নিরাপত্তা বা নিয়মভঙ্গের কারণে আপনার ইউজার বা ডিভাইস আইডি ব্লক করা হয়েছে। যোগাযোগের প্রয়োজন হলে সাপোর্টে মেসেজ দিন।
+            </p>
+            <div class="text-[11px] text-white/40 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl font-mono">
+                ID: <span id="blockedDeviceIdLabel">-</span>
+            </div>
+        </div>
+
+        <!-- 2. HOME VIEW (#homeView) -->
+        <main id="homeView" class="flex-1 p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-y-auto transition-all duration-300">
+
+            <!-- Animated Video-Style Banner Card (.nabila-banner) -->
+            <div id="nabilaBanner" class="nabila-banner shrink-0">
+                <div class="glow"></div>
+
+                <div class="relative z-10 flex items-center justify-between px-2 mb-1">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase bg-black/50 border border-pink-400/40 text-pink-200 px-2.5 py-0.5 rounded-full">
+                        <i class="fa-solid fa-circle-play text-pink-400"></i> VIDEO LIVE
+                    </span>
+                    <button type="button" id="bannerAnimBtn" onclick="toggleBannerAnimation()"
+                            class="inline-flex items-center gap-1 text-[10px] font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 px-2.5 py-0.5 rounded-full transition cursor-pointer">
+                        <i id="bannerAnimIcon" class="fa-solid fa-pause text-[9px]"></i>
+                        <span id="bannerAnimLabel">বিরতি</span>
+                    </button>
+                </div>
+
+                <div class="crown">♛</div>
+                <h1 id="bannerMainTitle">NABILA</h1>
+                <div class="live">LIVE</div>
+                <h2>♡ Call ♡</h2>
+                <p>✨ CONNECT • CHAT • ENJOY ✨</p>
+                <div class="line"></div>
+            </div>
+
+            <!-- Profile Hero Row (Tap to open Nabila VIP Owner Profile) -->
+            <div onclick="openNabilaVipProfile()" title="নাবিলার VIP প্রোফাইল দেখুন"
+                 class="bg-gradient-to-r from-amber-500/10 via-white/5 to-pink-500/10 hover:from-amber-500/15 hover:to-pink-500/15 border border-amber-400/30 rounded-2xl p-3.5 flex items-center gap-3.5 shrink-0 cursor-pointer transition">
+                <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 shadow-xl shrink-0">
+                    <img id="heroHostAvatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4bbd8876-d84e-4648-8ee9-c2cf8f10c977.jpg"
+                         onerror="this.src='https://placehold.co/300x300/1e1b4b/ffffff?text=N'"
+                         alt="Nabila Profile"
+                         class="w-full h-full object-cover rounded-full border-2 border-slate-900">
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                        <h2 id="heroHostName" class="text-base font-bold text-white truncate">নাবিলা (Nabila)</h2>
+                        <i class="fa-solid fa-circle-check text-blue-400 text-xs shrink-0"></i>
+                    </div>
+                    <p id="profileSubtitleText" class="text-xs text-amber-200/90 mt-0.5 truncate">Nabila live call app owner • সাপোর্ট ও সমস্যা সমাধান</p>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <span class="text-[10px] bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2 py-0.5 rounded-full">শুধু সাপোর্ট ও অভিযোগ</span>
+                        <span class="text-[10px] bg-red-500/20 text-red-200 border border-red-400/30 px-2 py-0.5 rounded-full">কোনো কল সার্ভিস নয়</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Custom Profile Card ("আমার প্রোফাইল") -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 shrink-0">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="userProfileAvatar"
+                             src="https://placehold.co/150x150/311042/f472b6?text=User"
+                             onerror="this.src='https://placehold.co/150x150/311042/ffffff?text=U'"
+                             alt="আমার প্রোফাইল ছবি"
+                             class="w-11 h-11 rounded-full object-cover border-2 border-pink-400/70 shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] uppercase tracking-wider text-purple-300/80 block">আমার প্রোফাইল</span>
+                            <h3 id="userProfileName" class="text-sm font-bold text-white truncate">অতিথি ইউজার</h3>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleUserProfileEditor()"
+                            class="px-3 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/40 text-xs font-semibold text-pink-200 flex items-center gap-1.5 transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                        <span>এডিট</span>
+                    </button>
+                </div>
+
+                <!-- Inline Profile Editor -->
+                <div id="userProfileEditor" class="hidden mt-3 pt-3 border-t border-white/10 space-y-3">
+                    <div>
+                        <label for="customNameInput" class="block text-[11px] text-purple-200 mb-1">আপনার নাম</label>
+                        <input type="text" id="customNameInput" maxlength="32" placeholder="আপনার নাম লিখুন..."
+                               class="w-full bg-slate-950/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pink-400">
+                    </div>
+
+                    <div>
+                        <label for="customAvatarUrlInput" class="block text-[11px] text-purple-200 mb-1">ছবির লিংক (Image URL)</label>
+                        <input type="url" id="customAvatarUrlInput" placeholder="https://example.com/photo.jpg"
+                               class="w-full bg-slate-950/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pink-400">
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="customAvatarFileInput"
+                               class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-pink-400/50 text-xs text-pink-200 flex items-center justify-center gap-2 cursor-pointer transition">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>ডিভাইস থেকে ছবি আপলোড</span>
+                        </label>
+                        <input type="file" id="customAvatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarFileUpload(event)">
+                    </div>
+
+                    <div>
+                        <span class="block text-[11px] text-purple-200 mb-1.5">কুইক প্রিসেট অ্যাভাটার</span>
+                        <div id="presetAvatarsContainer" class="grid grid-cols-5 gap-2"></div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        <button type="button" onclick="toggleUserProfileEditor(false)"
+                                class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white/80 transition cursor-pointer">
+                            বাতিল
+                        </button>
+                        <button type="button" onclick="saveUserProfile()"
+                                class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-xs font-bold text-white shadow-md transition cursor-pointer">
+                            সেভ করুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main App Icons Grid (WhatsApp, Facebook, Instagram, imo, Live Chat, Rate & Book + 16 Host App Icons) -->
+            <div class="py-1 shrink-0 space-y-5">
+                <div class="grid grid-cols-3 gap-y-6 gap-x-4 px-2">
+
+                    <!-- 1. WhatsApp -->
+                    <a id="whatsappLink" href="https://api.whatsapp.com/send?phone=8801954038547&text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%20%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A7%8B"
+                       target="_blank" rel="noopener noreferrer"
+                       class="action-btn flex flex-col items-center gap-2 group cursor-pointer no-underline">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 flex items-center justify-center text-white text-3xl shadow-lg shadow-green-900/40 border border-white/20 group-hover:scale-105 transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <span class="text-xs font-medium text-white/90 text-center leading-tight">WhatsApp</span>
+                    </a>
+
+                    <!-- 2. Facebook -->
+                    <a id="facebookLink" href="https://www.facebook.com/share/1E17oN4drJ/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="action-btn flex flex-col items-center gap-2 group cursor-pointer no-underline">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-3xl shadow-lg shadow-blue-900/40 border border-white/20 group-hover:scale-105 transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <span class="text-xs font-medium text-white/90 text-center leading-tight">Facebook</span>
+                    </a>
+
+                    <!-- 3. Instagram -->
+                    <a id="instagramLink" href="https://www.instagram.com/nabila.video.call?lqvp=MThpdjR6bzZjenB6bQ=="
+                       target="_blank" rel="noopener noreferrer"
+                       class="action-btn flex flex-col items-center gap-2 group cursor-pointer no-underline">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-3xl shadow-lg shadow-pink-900/40 border border-white/20 group-hover:scale-105 transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <span class="text-xs font-medium text-white/90 text-center leading-tight">Instagram</span>
+                    </a>
+
+                    <!-- 4. imo -->
+                    <a id="imoLink" href="https://imo.im/"
+                       target="_blank" rel="noopener noreferrer"
+                       onclick="handleImoClick(event)"
+                       class="action-btn flex flex-col items-center gap-2 group cursor-pointer no-underline">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-white text-xl font-extrabold tracking-tighter shadow-lg shadow-cyan-900/40 border border-white/20 group-hover:scale-105 transition">
+                            imo
+                        </div>
+                        <span class="text-xs font-medium text-white/90 text-center leading-tight">imo</span>
+                    </a>
+
+                    <!-- 5. Live Chat -->
+                    <button type="button" onclick="toggleChatView(true)"
+                            class="action-btn flex flex-col items-center gap-2 group cursor-pointer bg-transparent border-0 p-0">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 p-0.5 flex items-center justify-center shadow-lg shadow-pink-900/40 border border-white/20 group-hover:scale-105 transition relative">
+                            <img src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4bbd8876-d84e-4648-8ee9-c2cf8f10c977.jpg"
+                                 onerror="this.src='https://placehold.co/150x150/2e1065/f472b6?text=Nabila'"
+                                 alt="Live Chat"
+                                 class="w-full h-full object-cover rounded-[14px]">
+                            <span id="unreadBadge" class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-slate-900 animate-bounce"></span>
+                        </div>
+                        <span class="text-xs font-medium text-white/90 text-center leading-tight">Live Chat</span>
+                    </button>
+
+                    <!-- 6. Rate & Book -->
+                    <button type="button" onclick="toggleRateModal(true)"
+                            class="action-btn flex flex-col items-center gap-2 group cursor-pointer bg-transparent border-0 p-0">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-amber-900/40 border border-white/20 group-hover:scale-105 transition relative">
+                            <i class="fa-solid fa-gem"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-amber-300 text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow">VIP</span>
+                        </div>
+                        <span class="text-xs font-medium text-amber-200 text-center leading-tight">Rate & Book</span>
+                    </button>
+
+                </div>
+
+                <!-- 16 Additional App Icons (Nadiya to Ropa) with matching spacing, height & gap -->
+                <div class="pt-1 border-t border-white/10">
+                    <div class="flex items-center justify-between px-2 mb-3">
+                        <span class="text-xs font-bold text-pink-200">লাইভ চ্যাট প্রোফাইলস (১৬)</span>
+                        <span class="text-[10px] text-purple-200/75">ক্লিক করে চ্যাট শুরু করুন</span>
+                    </div>
+                    <div id="extraChatProfilesGrid" class="grid grid-cols-3 gap-y-6 gap-x-4 px-2"></div>
+                </div>
+            </div>
+
+            <!-- Helpful Security Notice Box -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center shrink-0">
+                <p id="securityNoticeText" class="text-[11px] text-purple-200/80 leading-relaxed">
+                    <i class="fa-solid fa-shield-halved text-pink-400 mr-1"></i>
+                    নিরাপত্তার স্বার্থে ফোন নাম্বার গোপন রাখা হয়েছে। আইকনে ক্লিক করলেই সরাসরি কানেক্ট হবে।
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center text-[11px] text-white/40 pt-2 border-t border-white/10 shrink-0">
+                © 2026 NABILA LIVE CALL • নিরাপদ ও গোপনীয় যোগাযোগ
+            </div>
+        </main>
+
+        <!-- 2B. SOCIAL PROFILE VIEW (#profileView for the 16 profiles) -->
+        <section id="profileView" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-950/85">
+            <!-- Profile Top Bar -->
+            <div class="px-4 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" onclick="closeSocialProfileView()"
+                            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <h3 id="socialTopBarTitle" class="text-sm font-bold text-white truncate">প্রোফাইল</h3>
+                </div>
+                <button type="button" onclick="openChatFromActiveSocialProfile()"
+                        class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-xs font-bold text-white flex items-center gap-1.5 shadow transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-message text-[11px]"></i>
+                    <span>ইনবক্স</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Profile Body -->
+            <div class="flex-1 overflow-y-auto pb-5">
+                <!-- Cover Banner -->
+                <div id="socialCoverBanner" class="h-28 w-full bg-gradient-to-r from-pink-600/40 via-purple-700/40 to-indigo-800/40 border-b border-white/10 relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                </div>
+
+                <!-- Avatar + Follow / Inbox Actions -->
+                <div class="px-4 -mt-12 relative z-10">
+                    <div class="flex items-end justify-between gap-3">
+                        <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-pink-500 via-purple-500 to-amber-400 shadow-2xl shrink-0">
+                            <img id="socialProfileAvatar"
+                                 src="https://placehold.co/150x150/2e1065/f472b6?text=P"
+                                 alt="Profile Avatar"
+                                 class="w-full h-full object-cover rounded-full border-2 border-slate-950">
+                        </div>
+
+                        <div class="flex items-center gap-2 pb-1">
+                            <button type="button" id="socialFollowBtn" onclick="toggleFollowActiveSocialProfile()"
+                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-xs font-bold text-white shadow-lg flex items-center gap-1.5 transition cursor-pointer">
+                                <i id="socialFollowIcon" class="fa-solid fa-user-plus text-[11px]"></i>
+                                <span id="socialFollowLabel">ফলো করুন</span>
+                            </button>
+                            <button type="button" onclick="openChatFromActiveSocialProfile()"
+                                    class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white flex items-center gap-1.5 transition cursor-pointer">
+                                <i class="fa-solid fa-comment-dots text-pink-300"></i>
+                                <span>মেসেজ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Name & Bio -->
+                    <div class="mt-2.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <h2 id="socialProfileName" class="text-lg font-extrabold text-white"></h2>
+                            <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
+                            <span id="socialRoleBadge" class="text-[10px] bg-pink-500/20 text-pink-200 border border-pink-400/30 px-2 py-0.5 rounded-full">Live Creator</span>
+                        </div>
+                        <p id="socialProfileBio" class="text-xs text-purple-200/85 mt-1 leading-relaxed"></p>
+                    </div>
+
+                    <!-- VIP / Official App Owner Support & Dispute Resolution Card (for Nabila) -->
+                    <div id="socialVipShowcase" class="hidden mt-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-red-500/10 to-purple-600/20 border border-amber-400/45 shadow-lg space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold text-amber-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved"></i> OFFICIAL ADMIN & SUPPORT DESK
+                            </span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/25 text-red-200 border border-red-400/40 font-bold shrink-0">
+                                নো সার্ভিস আইডি
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-white/90 leading-relaxed bg-black/35 p-2.5 rounded-xl border border-white/10">
+                            ⚠️ <strong class="text-amber-300">গুরুত্বপূর্ণ তথ্য:</strong> নাবিলার এই আইডিতে কোনো ভিডিও কল বা প্যাকেজ সার্ভিস দেওয়া হয় না। এখানে শুধুমাত্র অ্যাপ সংক্রান্ত যেকোনো সমস্যার সমাধান করা হয়—কেউ ঠিকমতো সার্ভিস দিয়েছে কি না, সার্ভিস না দিয়ে টাকা রেখে দিয়েছে কি না বা প্রতারণা করেছে কি না, সেসব অভিযোগ সরাসরি এখানে জানাতে পারবেন।
+                        </p>
+                        <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                            <div class="px-2 py-1.5 rounded-xl bg-black/35 border border-amber-300/25 text-amber-100 font-semibold text-center">
+                                🛡️ অভিযোগ ও সমাধান
+                            </div>
+                            <div class="px-2 py-1.5 rounded-xl bg-black/35 border border-emerald-300/25 text-emerald-100 font-semibold text-center">
+                                💸 পেমেন্ট ভেরিফাই
+                            </div>
+                            <div class="px-2 py-1.5 rounded-xl bg-black/35 border border-red-300/25 text-red-100 font-semibold text-center">
+                                🚫 প্রতারক রিপোর্ট
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TikTok & Facebook Style Stats Bar: ফলো • লাইক • ফলোয়িং -->
+                    <div class="grid grid-cols-3 gap-2 mt-3.5 bg-white/5 border border-white/10 rounded-2xl p-2.5 text-center">
+                        <div class="py-1 rounded-xl bg-white/5">
+                            <div id="socialFollowersCount" class="text-sm font-extrabold text-white">0</div>
+                            <div class="text-[11px] text-pink-200/85 font-medium">ফলো</div>
+                        </div>
+                        <div class="py-1 rounded-xl bg-white/5">
+                            <div id="socialLikesCount" class="text-sm font-extrabold text-amber-300">0</div>
+                            <div class="text-[11px] text-amber-200/85 font-medium">লাইক</div>
+                        </div>
+                        <div onclick="openNabilaVipProfile()" title="নাবিলার আইডি দেখুন"
+                             class="py-1 rounded-xl bg-white/5 hover:bg-amber-500/15 border border-transparent hover:border-amber-400/40 cursor-pointer transition">
+                            <div id="socialFollowingCount" class="text-sm font-extrabold text-purple-200">0</div>
+                            <div class="text-[11px] text-purple-200/85 font-medium">ফলোয়িং</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Posts Feed for this Profile -->
+                <div class="px-4 mt-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-photo-film text-pink-400"></i>
+                            <span>পোস্টসমূহ (<span id="socialPostsCountLabel">0</span>)</span>
+                        </h4>
+                        <span class="text-[10px] text-purple-200/70">৬টি রিয়্যাক্ট অপশন</span>
+                    </div>
+                    <div id="socialPostsList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. IN-APP LIVE CHAT (#chatView) -->
+        <section id="chatView" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-950/60">
+
+            <div class="px-4 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="toggleChatView(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="relative">
+                            <img id="chatHostAvatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4bbd8876-d84e-4648-8ee9-c2cf8f10c977.jpg"
+                                 onerror="this.src='https://placehold.co/150x150/2e1065/f472b6?text=Nabila'"
+                                 alt="Host" class="w-9 h-9 rounded-full object-cover border border-pink-500">
+                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-slate-950"></span>
+                        </div>
+                        <div>
+                            <h3 id="chatHostName" class="font-bold text-sm text-white flex items-center gap-1">
+                                নাবিলা <i class="fa-solid fa-circle-check text-blue-400 text-xs"></i>
+                            </h3>
+                            <p id="chatSubStatus" class="text-[10px] text-green-400">Active Now • মেসেঞ্জার চ্যাট</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="chatRateListBtn" type="button" onclick="toggleRateModal(true)" class="text-[11px] bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/30 px-2.5 py-1 rounded-full text-pink-200 transition cursor-pointer">
+                    💎 রেট লিস্ট
+                </button>
+                <span id="chatOwnerSupportBadge" class="hidden text-[10px] bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 rounded-full text-amber-200 font-semibold">
+                    🛡️ সাপোর্ট ও অভিযোগ ডেস্ক
+                </span>
+            </div>
+
+            <!-- Active Sender Pill Bar -->
+            <div class="px-4 py-1.5 bg-purple-950/40 border-b border-white/5 flex items-center justify-between text-[11px] text-purple-200 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <img id="chatSenderPreviewAvatar"
+                         src="https://placehold.co/150x150/311042/f472b6?text=User"
+                         onerror="this.src='https://placehold.co/150x150/311042/ffffff?text=U'"
+                         alt="Sender" class="w-5 h-5 rounded-full object-cover border border-pink-400/50 shrink-0">
+                    <span class="truncate">আপনি চ্যাট করছেন: <strong id="chatSenderPreviewName" class="text-white">অতিথি ইউজার</strong></span>
+                </div>
+                <button type="button" onclick="toggleChatView(false); toggleUserProfileEditor(true);" class="text-pink-300 hover:underline shrink-0 cursor-pointer">
+                    প্রোফাইল বদলান
+                </button>
+            </div>
+
+            <!-- Chat Messages Container -->
+            <div id="messagesContainer" class="flex-1 p-4 space-y-3 overflow-y-auto">
+                <div class="flex items-start gap-2.5">
+                    <img id="chatWelcomeAvatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4bbd8876-d84e-4648-8ee9-c2cf8f10c977.jpg"
+                         onerror="this.src='https://placehold.co/150x150/2e1065/f472b6?text=Nabila'"
+                         alt="Host"
+                         class="w-8 h-8 rounded-full object-cover mt-1">
+                    <div class="bg-white/10 border border-white/10 rounded-2xl rounded-tl-none px-3.5 py-2 max-w-[80%]">
+                        <p id="chatWelcomeText" class="text-xs sm:text-sm text-white">হ্যালো! NABILA LIVE CALL-এ স্বাগতম। আপনি কোন প্যাকেজটি নিতে চান? এখানে মেসেজ লিখুন, আমি সরাসরি রিপ্লাই দিচ্ছি। ❤️</p>
+                        <span id="chatWelcomeMeta" class="text-[10px] text-white/40 block mt-1">নাবিলা • অনলাইন</span>
+                    </div>
+                </div>
+                <div id="cloudMessagesList" class="space-y-3"></div>
+            </div>
+
+            <!-- Quick Reply Suggestions (Service Profiles) -->
+            <div id="serviceQuickReplies" class="px-3 py-2 flex gap-2 overflow-x-auto border-t border-white/5 bg-black/20 shrink-0">
+                <button type="button" onclick="sendQuickMessage('আমি সার্ভিস নিবো')" class="whitespace-nowrap text-xs bg-pink-500/20 hover:bg-pink-500/40 border border-pink-500/30 text-pink-200 px-3 py-1 rounded-full transition cursor-pointer">
+                    "আমি সার্ভিস নিবো"
+                </button>
+                <button type="button" onclick="sendQuickMessage('৫ মিনিট স্যাম্পল - ১৫০ টাকা নিবো')" class="whitespace-nowrap text-xs bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/30 text-amber-200 px-3 py-1 rounded-full transition cursor-pointer">
+                    "৫ মিনিট স্যাম্পল - ১৫০৳"
+                </button>
+                <button type="button" onclick="sendQuickMessage('এখন কি ফ্রি আছেন?')" class="whitespace-nowrap text-xs bg-indigo-500/20 hover:bg-indigo-500/40 border border-indigo-500/30 text-indigo-200 px-3 py-1 rounded-full transition cursor-pointer">
+                    "এখন কি ফ্রি আছেন?"
+                </button>
+            </div>
+
+            <!-- Quick Reply Suggestions (Nabila Owner Support & Complaint Desk) -->
+            <div id="ownerSupportQuickReplies" class="hidden px-3 py-2 flex gap-2 overflow-x-auto border-t border-white/5 bg-black/20 shrink-0">
+                <button type="button" onclick="sendQuickMessage('আমি টাকা পাঠিয়েছি কিন্তু সার্ভিস পাইনি')" class="whitespace-nowrap text-xs bg-red-500/20 hover:bg-red-500/40 border border-red-400/35 text-red-200 px-3 py-1 rounded-full transition cursor-pointer">
+                    "টাকা দিয়েছি, সার্ভিস পাইনি"
+                </button>
+                <button type="button" onclick="sendQuickMessage('একটি আইডি সম্পর্কে অভিযোগ জানাতে চাই')" class="whitespace-nowrap text-xs bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400/35 text-amber-200 px-3 py-1 rounded-full transition cursor-pointer">
+                    "আইডি সম্পর্কে অভিযোগ"
+                </button>
+                <button type="button" onclick="sendQuickMessage('অ্যাপের একটি সমস্যা সমাধান দরকার')" class="whitespace-nowrap text-xs bg-purple-500/20 hover:bg-purple-500/40 border border-purple-400/35 text-purple-200 px-3 py-1 rounded-full transition cursor-pointer">
+                    "সমস্যা সমাধান দরকার"
+                </button>
+            </div>
+
+            <!-- Pending Attachment Preview Bar (Customer) -->
+            <div id="customerAttachmentPreview" class="hidden px-3 py-2 bg-purple-950/60 border-t border-pink-400/30 flex items-center justify-between gap-2 shrink-0">
+                <div id="customerAttachmentContent" class="flex items-center gap-2 min-w-0 text-xs text-pink-100"></div>
+                <button type="button" onclick="clearPendingAttachment('customer')" class="px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-[11px] text-red-200 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i> বাতিল
+                </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form onsubmit="handleSendMessage(event)" class="p-2.5 bg-white/5 border-t border-white/10 flex items-center gap-1.5 shrink-0">
+                <input type="file" id="customerPicInput" accept="image/*" class="hidden" onchange="handleMediaFileSelected(event, 'customer', 'image')">
+                <input type="file" id="customerVideoInput" accept="video/*" class="hidden" onchange="handleMediaFileSelected(event, 'customer', 'video')">
+                <input type="file" id="customerAudioInput" accept="audio/*" class="hidden" onchange="handleMediaFileSelected(event, 'customer', 'audio')">
+
+                <button type="button" onclick="document.getElementById('customerPicInput').click()" title="ছবি দিন"
+                        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-pink-500/25 border border-white/15 text-pink-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-image text-sm"></i>
+                </button>
+                <button type="button" id="customerVoiceBtn" onclick="toggleVoiceRecording('customer')" title="ভয়েস রেকর্ড করুন"
+                        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-emerald-500/25 border border-white/15 text-emerald-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-microphone text-sm"></i>
+                </button>
+                <button type="button" onclick="document.getElementById('customerVideoInput').click()" title="ভিডিও দিন"
+                        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-purple-500/25 border border-white/15 text-purple-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-video text-sm"></i>
+                </button>
+
+                <input type="text" id="messageInput" placeholder="নাবিলাকে মেসেজ লিখুন..."
+                    class="min-w-0 flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-pink-500 transition">
+                <button type="submit" class="w-10 h-10 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white flex items-center justify-center shadow-lg transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-paper-plane text-xs sm:text-sm"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- 5. ADMIN PANEL VIEW (#adminPanelView via ?admin=nabila2026) -->
+        <section id="adminPanelView" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-950">
+            <!-- Admin Header -->
+            <div class="px-4 py-3 bg-gradient-to-r from-purple-900/60 to-pink-900/60 border-b border-white/15 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button type="button" id="adminBackBtn" onclick="closeAdminConversation()" class="hidden w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 id="adminHeaderTitle" class="text-sm font-bold text-white flex items-center gap-1.5 truncate">
+                            <i class="fa-solid fa-user-shield text-pink-400"></i> নাবিলা অ্যাডমিন কন্ট্রোল
+                        </h2>
+                        <p id="adminHeaderSub" class="text-[10px] text-purple-200 truncate">ইনবক্স, পেমেন্ট, লিংক, রেট ও ব্লক নিয়ন্ত্রণ</p>
+                    </div>
+                </div>
+                <span class="text-[10px] bg-green-500/20 border border-green-500/40 text-green-300 px-2 py-0.5 rounded-full shrink-0">Admin Live</span>
+            </div>
+
+            <!-- PIN Lock Screen -->
+            <div id="adminPinLock" class="flex-1 p-6 flex flex-col items-center justify-center text-center space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-pink-300 text-xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">অ্যাডমিন পিন দিন</h3>
+                    <p class="text-xs text-purple-200/75 mt-1">নিরাপত্তার জন্য অ্যাডমিন PIN লিখুন</p>
+                </div>
+                <form onsubmit="handleAdminPinSubmit(event)" class="w-full max-w-xs space-y-2.5">
+                    <input type="password" id="adminPinInput" maxlength="16" placeholder="PIN লিখুন..." required
+                           class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-center text-sm text-white tracking-widest focus:outline-none focus:border-pink-400">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-xs font-bold text-white cursor-pointer">
+                        আনলক করুন
+                    </button>
+                </form>
+            </div>
+
+            <!-- Unlocked Admin Workspace -->
+            <div id="adminUnlockedContent" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-3 gap-2 px-3 pt-2.5 pb-1.5 bg-black/30 shrink-0">
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center">
+                        <span class="text-[10px] text-purple-200/70 block">মোট মেসেজ</span>
+                        <strong id="statTotalMessages" class="text-sm font-bold text-white">0</strong>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center">
+                        <span class="text-[10px] text-purple-200/70 block">কাস্টমার থ্রেড</span>
+                        <strong id="statTotalThreads" class="text-sm font-bold text-pink-300">0</strong>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center">
+                        <span class="text-[10px] text-purple-200/70 block">ব্লকড</span>
+                        <strong id="statBlockedCount" class="text-sm font-bold text-red-400">0</strong>
+                    </div>
+                </div>
+
+                <!-- Admin Navigation Tabs (2 rows of 3 for clean mobile tap) -->
+                <div id="adminTabsBar" class="grid grid-cols-3 gap-1.5 px-3 py-2 border-b border-white/10 bg-black/20 shrink-0">
+                    <button type="button" onclick="switchAdminTab('inbox')" id="tabBtn-inbox"
+                            class="py-1.5 rounded-lg text-[11px] font-semibold bg-pink-500/30 text-pink-200 border border-pink-400/40 cursor-pointer">
+                        ইনবক্স
+                    </button>
+                    <button type="button" onclick="switchAdminTab('notice')" id="tabBtn-notice"
+                            class="py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-white/70 border border-white/10 cursor-pointer">
+                        নোটিস ও স্ট্যাটাস
+                    </button>
+                    <button type="button" onclick="switchAdminTab('rates')" id="tabBtn-rates"
+                            class="py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-white/70 border border-white/10 cursor-pointer">
+                        প্যাকেজ রেট
+                    </button>
+                    <button type="button" onclick="switchAdminTab('payment')" id="tabBtn-payment"
+                            class="py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-white/70 border border-white/10 cursor-pointer">
+                        পেমেন্ট ও লিংক
+                    </button>
+                    <button type="button" onclick="switchAdminTab('block')" id="tabBtn-block"
+                            class="py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-white/70 border border-white/10 cursor-pointer">
+                        ব্লক লিস্ট
+                    </button>
+                    <button type="button" onclick="switchAdminTab('security')" id="tabBtn-security"
+                            class="py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-white/70 border border-white/10 cursor-pointer">
+                        PIN ও ব্যাকআপ
+                    </button>
+                    <button type="button" onclick="switchAdminTab('posts')" id="tabBtn-posts"
+                            class="col-span-3 py-1.5 rounded-lg text-[11px] font-bold bg-gradient-to-r from-pink-500/25 to-purple-600/25 text-pink-200 border border-pink-400/40 cursor-pointer">
+                        <i class="fa-solid fa-photo-film mr-1"></i> ১৬ আইডি পোস্ট ম্যানেজার (পিক ও ভিডিও)
+                    </button>
+                </div>
+
+                <!-- TAB 1: INBOX -->
+                <div id="adminTab-inbox" class="flex-1 flex flex-col overflow-hidden">
+                    <!-- Search & Filter Bar -->
+                    <div id="adminInboxFilterBar" class="px-3 py-2 bg-black/20 border-b border-white/5 flex items-center gap-2 shrink-0">
+                        <input type="text" id="adminSearchInput" oninput="refreshMessagesUI()" placeholder="কাস্টমার নাম, ID বা মেসেজ খুঁজুন..."
+                               class="flex-1 bg-slate-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-white/40 focus:outline-none">
+                        <select id="adminStatusFilter" onchange="refreshMessagesUI()"
+                                class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white focus:outline-none">
+                            <option value="ALL">সব স্ট্যাটাস</option>
+                            <option value="New">New</option>
+                            <option value="Payment Pending">Payment Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div id="adminThreadsContainer" class="flex-1 p-3 space-y-2 overflow-y-auto">
+                        <div class="text-center text-white/40 text-xs py-10">মেসেজ লোড হচ্ছে...</div>
+                    </div>
+
+                    <div id="adminChatThreadContainer" class="hidden flex-1 flex flex-col overflow-hidden">
+                        <!-- Customer Status Tag & Block / Delete Actions -->
+                        <div class="px-3 py-2 bg-white/5 border-b border-white/10 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] text-purple-200">স্ট্যাটাস:</span>
+                                <select id="customerStatusSelect" onchange="updateCustomerStatus(this.value)"
+                                        class="bg-slate-900 border border-white/20 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none">
+                                    <option value="New">New</option>
+                                    <option value="Payment Pending">Payment Pending</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="toggleBlockSelectedCustomer(false)"
+                                        class="px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-[10px] font-semibold text-red-200 cursor-pointer">
+                                    ইউজার ব্লক
+                                </button>
+                                <button type="button" onclick="toggleBlockSelectedCustomer(true)"
+                                        class="px-2 py-1 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 border border-rose-500/50 text-[10px] font-semibold text-rose-100 cursor-pointer">
+                                    ডিভাইস ব্লক
+                                </button>
+                                <button type="button" onclick="deleteSelectedThread()"
+                                        class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] text-white/80 cursor-pointer" title="থ্রেড মুছুন">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Private Customer Note Box -->
+                        <div class="px-3 py-1.5 bg-purple-950/40 border-b border-white/10 flex items-center gap-2 shrink-0">
+                            <i class="fa-solid fa-note-sticky text-amber-300 text-xs shrink-0"></i>
+                            <input type="text" id="customerPrivateNoteInput" onchange="saveCustomerPrivateNote(this.value)"
+                                   placeholder="এই কাস্টমারের জন্য ব্যক্তিগত নোট লিখুন..."
+                                   class="flex-1 bg-transparent text-[11px] text-amber-100 placeholder-white/40 focus:outline-none">
+                        </div>
+
+                        <div id="adminMessagesList" class="flex-1 p-3.5 space-y-3 overflow-y-auto bg-slate-900/50"></div>
+
+                        <!-- Admin Quick Reply Chips -->
+                        <div class="px-3 py-1.5 flex gap-1.5 overflow-x-auto border-t border-white/5 bg-black/25 shrink-0">
+                            <button type="button" onclick="fillAdminReply('জি ভাই, আমি এখন ফ্রি আছি। কোন প্যাকেজটি নিবেন?')"
+                                    class="whitespace-nowrap text-[10px] bg-pink-500/20 border border-pink-400/30 text-pink-200 px-2.5 py-1 rounded-full cursor-pointer">
+                                ফ্রি আছি
+                            </button>
+                            <button type="button" onclick="fillAdminReply('পেমেন্ট সম্পন্ন হলে TrxID বা স্ক্রিনশট দিন, সাথে সাথে কল দিচ্ছি।')"
+                                    class="whitespace-nowrap text-[10px] bg-amber-500/20 border border-amber-400/30 text-amber-200 px-2.5 py-1 rounded-full cursor-pointer">
+                                পেমেন্ট ও TrxID
+                            </button>
+                            <button type="button" onclick="fillAdminReply('ধন্যবাদ! আপনার বুকিং কনফার্ম হয়েছে।')"
+                                    class="whitespace-nowrap text-[10px] bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 px-2.5 py-1 rounded-full cursor-pointer">
+                                বুকিং কনফার্ম
+                            </button>
+                        </div>
+
+                        <!-- Pending Attachment Preview Bar (Admin) -->
+                        <div id="adminAttachmentPreview" class="hidden px-3 py-2 bg-purple-950/60 border-t border-pink-400/30 flex items-center justify-between gap-2 shrink-0">
+                            <div id="adminAttachmentContent" class="flex items-center gap-2 min-w-0 text-xs text-pink-100"></div>
+                            <button type="button" onclick="clearPendingAttachment('admin')" class="px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-[11px] text-red-200 cursor-pointer shrink-0">
+                                <i class="fa-solid fa-xmark"></i> বাতিল
+                            </button>
+                        </div>
+
+                        <form onsubmit="handleAdminReply(event)" class="p-2.5 bg-white/5 border-t border-white/10 flex items-center gap-1.5 shrink-0">
+                            <input type="file" id="adminPicInput" accept="image/*" class="hidden" onchange="handleMediaFileSelected(event, 'admin', 'image')">
+                            <input type="file" id="adminVideoInput" accept="video/*" class="hidden" onchange="handleMediaFileSelected(event, 'admin', 'video')">
+                            <input type="file" id="adminAudioInput" accept="audio/*" class="hidden" onchange="handleMediaFileSelected(event, 'admin', 'audio')">
+
+                            <button type="button" onclick="document.getElementById('adminPicInput').click()" title="ছবি পাঠান"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-pink-500/25 border border-white/15 text-pink-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                                <i class="fa-solid fa-image text-sm"></i>
+                            </button>
+                            <button type="button" id="adminVoiceBtn" onclick="toggleVoiceRecording('admin')" title="ভয়েস রেকর্ড করুন"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-emerald-500/25 border border-white/15 text-emerald-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                                <i class="fa-solid fa-microphone text-sm"></i>
+                            </button>
+                            <button type="button" onclick="document.getElementById('adminVideoInput').click()" title="ভিডিও পাঠান"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-purple-500/25 border border-white/15 text-purple-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                                <i class="fa-solid fa-video text-sm"></i>
+                            </button>
+
+                            <input type="text" id="adminReplyInput" placeholder="কাস্টমারকে রিপ্লাই লিখুন..."
+                                class="min-w-0 flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-pink-500 transition">
+                            <button type="submit" class="w-10 h-10 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white flex items-center justify-center shadow-lg transition cursor-pointer shrink-0">
+                                <i class="fa-solid fa-paper-plane text-xs sm:text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 2: NOTICE & LIVE STATUS -->
+                <div id="adminTab-notice" class="hidden flex-1 p-4 space-y-4 overflow-y-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                        <h3 class="text-xs font-bold text-amber-300">লাইভ স্ট্যাটাস</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setLiveStatus('online')"
+                                    class="py-2 rounded-xl bg-green-500/20 hover:bg-green-500/30 border border-green-500/40 text-xs font-semibold text-green-200 cursor-pointer">
+                                অনলাইন
+                            </button>
+                            <button type="button" onclick="setLiveStatus('busy')"
+                                    class="py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-semibold text-amber-200 cursor-pointer">
+                                ব্যস্ত
+                            </button>
+                            <button type="button" onclick="setLiveStatus('offline')"
+                                    class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-xs font-semibold text-rose-200 cursor-pointer">
+                                অফলাইন
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold text-pink-300">লাইভ নোটিস ব্যানার</h3>
+                            <label class="inline-flex items-center gap-1.5 text-xs text-white/80 cursor-pointer">
+                                <input type="checkbox" id="noticeActiveCheckbox" class="rounded accent-pink-500">
+                                <span>চালু রাখুন</span>
+                            </label>
+                        </div>
+                        <textarea id="adminNoticeInput" rows="2" placeholder="সব ইউজারকে দেখানোর মতো নোটিস বা অফার লিখুন..."
+                                  class="w-full bg-slate-900 border border-white/15 rounded-xl p-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pink-400"></textarea>
+
+                        <div>
+                            <label class="block text-[11px] text-purple-200 mb-1">প্রোফাইল সাব-টাইটেল / সময়</label>
+                            <input type="text" id="adminSubtitleInput" placeholder="যেমন: প্রাইভেট লাইভ ভিডিও কল ও চ্যাট • রাত ৯টা – রাত ২টা"
+                                   class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <button type="button" onclick="saveNoticeSettings()"
+                                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-xs font-bold text-white cursor-pointer">
+                            নোটিস ও প্রোফাইল তথ্য সেভ করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PACKAGES & RATES -->
+                <div id="adminTab-rates" class="hidden flex-1 p-4 space-y-3 overflow-y-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
+                        <h3 class="text-xs font-bold text-amber-300">নতুন প্যাকেজ যুক্ত করুন</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" id="newPkgDuration" placeholder="সময় (৭০ মি.)"
+                                   class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                            <input type="text" id="newPkgPrice" placeholder="দাম (১২০০৳)"
+                                   class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                            <input type="text" id="newPkgBadge" placeholder="ব্যাজ (ঐচ্ছিক)"
+                                   class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                        </div>
+                        <button type="button" onclick="addNewPackage()"
+                                class="w-full py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/40 text-xs font-bold text-amber-200 cursor-pointer">
+                            + প্যাকেজ যোগ করুন
+                        </button>
+                    </div>
+
+                    <div id="adminPackagesEditorList" class="space-y-2"></div>
+                </div>
+
+                <!-- TAB 4: PAYMENT & SOCIAL LINKS -->
+                <div id="adminTab-payment" class="hidden flex-1 p-4 space-y-3 overflow-y-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                        <h3 class="text-xs font-bold text-amber-300">পেমেন্ট মাধ্যম ও নম্বর</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-purple-200 mb-1">bKash নম্বর</label>
+                                <input type="text" id="payBkashInput" placeholder="01XXXXXXXXX"
+                                       class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-purple-200 mb-1">Nagad নম্বর</label>
+                                <input type="text" id="payNagadInput" placeholder="01XXXXXXXXX"
+                                       class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">পেমেন্ট নির্দেশনা</label>
+                            <input type="text" id="payInstructionInput" placeholder="যেমন: Send Money করে TrxID মেসেজে দিন"
+                                   class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                        <h3 class="text-xs font-bold text-pink-300">সোশ্যাল ও কানেক্ট লিংক</h3>
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">WhatsApp লিংক</label>
+                            <input type="url" id="linkWhatsappInput" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">Facebook লিংক</label>
+                            <input type="url" id="linkFacebookInput" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">Instagram লিংক</label>
+                            <input type="url" id="linkInstagramInput" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">imo ওয়েব লিংক</label>
+                            <input type="url" id="linkImoInput" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="savePaymentAndLinks()"
+                            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-xs font-bold text-white cursor-pointer">
+                        পেমেন্ট ও লিংক সেভ করুন
+                    </button>
+                </div>
+
+                <!-- TAB 5: BLOCK LIST -->
+                <div id="adminTab-block" class="hidden flex-1 p-4 space-y-4 overflow-y-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
+                        <h3 class="text-xs font-bold text-red-300">ম্যানুয়াল ইউজার বা ডিভাইস আইডি ব্লক</h3>
+                        <div class="flex gap-2">
+                            <input type="text" id="manualBlockIdInput" placeholder="User ID বা Device ID লিখুন..."
+                                   class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                            <button type="button" onclick="manualBlockId()"
+                                    class="px-3.5 py-2 rounded-xl bg-red-600/30 hover:bg-red-600/50 border border-red-500/50 text-xs font-bold text-red-100 cursor-pointer">
+                                ব্লক
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-white/80">ব্লকড তালিকা</h4>
+                        <div id="blockedItemsList" class="space-y-2">
+                            <div class="text-xs text-white/40 text-center py-4">কোনো আইডি ব্লক করা নেই।</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: PIN & BACKUP -->
+                <div id="adminTab-security" class="hidden flex-1 p-4 space-y-4 overflow-y-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                        <h3 class="text-xs font-bold text-pink-300">নতুন অ্যাডমিন PIN সেট করুন</h3>
+                        <div class="flex gap-2">
+                            <input type="text" id="newAdminPinInput" maxlength="16" placeholder="নতুন PIN লিখুন..."
+                                   class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                            <button type="button" onclick="updateAdminPin()"
+                                    class="px-3.5 py-2 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-400/40 text-xs font-bold text-pink-200 cursor-pointer">
+                                আপডেট PIN
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                        <h3 class="text-xs font-bold text-amber-300">ডাটা ব্যাকআপ (JSON)</h3>
+                        <p class="text-[11px] text-white/65">প্যাকেজ, নোটিস, ব্লক লিস্ট এবং মেসেজের ব্যাকআপ কপি নিন।</p>
+                        <button type="button" onclick="exportBackupJson()"
+                                class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white cursor-pointer">
+                            <i class="fa-solid fa-download mr-1.5"></i> ব্যাকআপ ফাইল ডাউনলোড করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 7: 16 PROFILES POSTS MANAGER -->
+                <div id="adminTab-posts" class="hidden flex-1 p-4 space-y-3 overflow-y-auto">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                        <h3 class="text-xs font-bold text-pink-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle"></i> ১৬টি আইডিতে পিক বা ভিডিও পোস্ট করুন
+                        </h3>
+
+                        <div>
+                            <label for="adminPostProfileSelect" class="block text-[10px] text-purple-200 mb-1">আইডি সিলেক্ট করুন (১৬ জন)</label>
+                            <select id="adminPostProfileSelect" onchange="renderAdminPostsList()"
+                                    class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-400"></select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-purple-200 mb-1">মিডিয়া ধরন</label>
+                                <select id="adminPostMediaType"
+                                        class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                                    <option value="image">ছবি (Pic)</option>
+                                    <option value="video">ভিডিও (Video)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-purple-200 mb-1">ডিভাইস থেকে ফাইল</label>
+                                <label for="adminPostFileInput"
+                                       class="w-full py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-pink-400/50 text-[11px] text-pink-200 flex items-center justify-center gap-1.5 cursor-pointer truncate">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span id="adminPostFileLabel">ফাইল নিন</span>
+                                </label>
+                                <input type="file" id="adminPostFileInput" accept="image/*,video/*" class="hidden" onchange="handleAdminPostFileSelected(event)">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">অথবা সরাসরি ছবি/ভিডিও লিংক (URL)</label>
+                            <input type="url" id="adminPostUrlInput" placeholder="https://example.com/photo.jpg বা .mp4"
+                                   class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] text-purple-200 mb-1">ক্যাপশন</label>
+                            <textarea id="adminPostCaptionInput" rows="2" placeholder="পোস্টের ক্যাপশন লিখুন..."
+                                      class="w-full bg-slate-900 border border-white/15 rounded-xl p-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+
+                        <button type="button" onclick="publishAdminProfilePost()"
+                                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-xs font-bold text-white shadow cursor-pointer">
+                            পোস্ট পাবলিশ করুন
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-amber-300">এই আইডির প্রকাশিত পোস্টসমূহ</h4>
+                        <div id="adminProfilePostsList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. RATE & BOOK MODAL (#rateModal) -->
+        <div id="rateModal" class="hidden absolute inset-0 z-40 bg-slate-950/95 backdrop-blur-xl flex flex-col overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-pink-600/20 to-purple-600/20 shrink-0">
+                <h3 class="text-sm sm:text-base font-bold text-amber-300">✨💎 PREMIUM VIDEO CALL PACKAGES 💎✨</h3>
+                <button type="button" onclick="toggleRateModal(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 p-4 overflow-y-auto space-y-3">
+                <!-- Payment Info Box inside Rate Modal -->
+                <div id="paymentInfoCard" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs space-y-1">
+                    <div class="font-bold text-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wallet"></i> পেমেন্ট তথ্য
+                    </div>
+                    <p id="paymentNumbersDisplay" class="text-white/90 text-[11px]"></p>
+                    <p id="paymentInstructionDisplay" class="text-amber-100/80 text-[11px]"></p>
+                </div>
+
+                <!-- Optional Booking TrxID / Payment Method Box -->
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="text-[11px] font-semibold text-pink-200 block">অর্ডার পাঠানোর আগে পেমেন্ট তথ্য (ঐচ্ছিক):</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="bookingPayMethod" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white">
+                            <option value="">মাধ্যম সিলেক্ট করুন</option>
+                            <option value="bKash">bKash</option>
+                            <option value="Nagad">Nagad</option>
+                            <option value="Rocket">Rocket</option>
+                        </select>
+                        <input type="text" id="bookingTrxId" placeholder="TrxID / শেষ ৪ সংখ্যা"
+                               class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-white/40">
+                    </div>
+                </div>
+
+                <p class="text-xs text-purple-200 font-medium">পছন্দের প্যাকেজের ওপর ক্লিক করে সরাসরি অর্ডার মেসেজ দিন:</p>
+                <div id="packagesList" class="space-y-2"></div>
+            </div>
+
+            <div class="p-3 border-t border-white/10 bg-black/40 text-center shrink-0">
+                <button type="button" onclick="toggleRateModal(false)" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition cursor-pointer">
+                    বন্ধ করুন
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastModal" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-purple-500/40 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none z-50 max-w-xs w-full">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-pink-400 text-lg"></i>
+        <p id="toastText" class="text-xs font-medium leading-relaxed"></p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, doc, setDoc, deleteDoc, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nabila-live-call-app';
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyC1beYHSh7wA3eSXgGX7ZDb7BvdSM5MbBM",
+                authDomain: "nabila-live-call.firebaseapp.com",
+                projectId: "nabila-live-call",
+                storageBucket: "nabila-live-call.firebasestorage.app",
+                messagingSenderId: "445103474284",
+                appId: "1:445103474284:web:e791173f36737750f87a49",
+                measurementId: "G-MJSG1VDNS2"
+            };
+
+        const PROFILE_STORAGE_KEY = 'nabila_user_profile_v1';
+        const LOCAL_MESSAGES_KEY = 'nabila_live_chat_messages_v1';
+        const LOCAL_SETTINGS_KEY = 'nabila_admin_settings_v1';
+        const DEVICE_ID_KEY = 'nabila_device_id_v1';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const isSecretAdmin = urlParams.get('admin') === 'nabila2026';
+
+        const presetAvatars = [
+            { label: 'Pink', url: 'https://placehold.co/150x150/311042/f472b6?text=User' },
+            { label: 'Gold', url: 'https://placehold.co/150x150/451a03/fbbf24?text=VIP' },
+            { label: 'Cyan', url: 'https://placehold.co/150x150/083344/22d3ee?text=Pro' },
+            { label: 'Violet', url: 'https://placehold.co/150x150/2e1065/c084fc?text=Star' },
+            { label: 'Rose', url: 'https://placehold.co/150x150/4c0519/fb7185?text=Love' }
+        ];
+
+
+        const extraChatProfiles = [
+            { name: 'Nadiya', bg: 'from-pink-500 to-rose-600', shadow: 'shadow-pink-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/840695e3-df2d-4c07-a11b-a8ca5ea5d258.png" },
+            { name: 'Lamiya', bg: 'from-purple-500 to-indigo-600', shadow: 'shadow-purple-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/bd79e299-7a93-41e7-a55a-08425d76a26c.png" },
+            { name: 'Anika', bg: 'from-fuchsia-500 to-pink-600', shadow: 'shadow-fuchsia-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/09b6dd1d-8bc4-494f-bf95-0fcde6465df0.jpg" },
+            { name: 'Raisa', bg: 'from-violet-500 to-purple-700', shadow: 'shadow-violet-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/e7b5895f-bcf8-441f-85bc-5033a3243309.jpg" },
+            { name: 'Mahi', bg: 'from-rose-500 to-amber-500', shadow: 'shadow-rose-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/e6efe9f7-2609-4ebb-b5dc-87cfb635bd43.jpg" },
+            { name: 'Mim', bg: 'from-sky-500 to-indigo-600', shadow: 'shadow-sky-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/cbbea2f7-1878-43d1-9d29-a93fd88f9286.jpg" },
+            { name: 'Jannat', bg: 'from-emerald-500 to-teal-600', shadow: 'shadow-emerald-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/47609137-5ec8-447d-b512-b9cecf59aacf.jpg" },
+            { name: 'Jara', bg: 'from-amber-500 to-pink-600', shadow: 'shadow-amber-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/157a228c-382a-40dd-9d95-f171c1511bf7.jpg" },
+            { name: 'Israt', bg: 'from-indigo-500 to-purple-600', shadow: 'shadow-indigo-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/eb175b09-9d17-4221-9f94-f1f289865ad9.jpg" },
+            { name: 'Emly', bg: 'from-pink-500 to-violet-600', shadow: 'shadow-pink-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/79081c10-dc41-4496-b208-6974024adc4c.jpg" },
+            { name: 'Liza', bg: 'from-cyan-500 to-blue-600', shadow: 'shadow-cyan-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/696a52c1-a32f-46be-9461-e2b502cd4d0c.jpg" },
+            { name: 'Priya', bg: 'from-orange-500 to-rose-600', shadow: 'shadow-orange-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/aa4e17e6-599d-4247-9332-ab15cd09c854.jpg" },
+            { name: 'Maya', bg: 'from-purple-500 to-pink-600', shadow: 'shadow-purple-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/3643c57f-c242-450c-9e2b-00e310526e8a.jpg" },
+            { name: 'Maisha', bg: 'from-teal-500 to-cyan-600', shadow: 'shadow-teal-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/e2159e11-ed6a-43e4-ba99-5fec1d1d5419.jpg" },
+            { name: 'Tamanna', bg: 'from-rose-500 to-purple-600', shadow: 'shadow-rose-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/43050d1f-8084-4cf8-9fe6-ebfc31ee5e51.jpg" },
+            { name: 'Ropa', bg: 'from-amber-400 to-rose-600', shadow: 'shadow-amber-900/40', avatar: "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/3693bed8-a37f-4d2c-b6ec-d1b319e630a6.jpg" }
+        ];
+
+        const defaultPackages = [
+            { duration: "৫ মিনিট স্যাম্পল", price: "১৫০ টাকা", badge: "ট্রায়াল" },
+            { duration: "১০ মিনিট", price: "২১০ টাকা" },
+            { duration: "১৫ মিনিট", price: "৩১০ টাকা" },
+            { duration: "২০ মিনিট", price: "৪১০ টাকা" },
+            { duration: "২৫ মিনিট", price: "৫১০ টাকা" },
+            { duration: "৩০ মিনিট", price: "৬১০ টাকা", badge: "জনপ্রিয়" },
+            { duration: "৩৫ মিনিট", price: "৭১০ টাকা" },
+            { duration: "৪০ মিনিট", price: "৭৫০ টাকা" },
+            { duration: "৪৫ মিনিট", price: "৮১০ টাকা" },
+            { duration: "৫০ মিনিট", price: "৯২০ টাকা" },
+            { duration: "৫৫ মিনিট", price: "১০০০ টাকা" },
+            { duration: "১ ঘন্টা", price: "১০৫০ টাকা", badge: "সেরা অফার" }
+        ];
+
+        const baseHostAvatar = "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4bbd8876-d84e-4648-8ee9-c2cf8f10c977.jpg";
+
+        let db = null;
+        let auth = null;
+        let currentUser = { uid: getOrCreateLocalUserId() };
+        const deviceId = getOrCreateDeviceId();
+        let userProfile = loadUserProfile();
+        let draftAvatar = userProfile.avatar;
+        let bannerPaused = false;
+        let allMessages = loadLocalMessages().filter(m => {
+            if (isSecretAdmin) return true;
+            return m && m.roomId === currentUser.uid;
+        });
+        let selectedCustomerId = null;
+        let adminUnlocked = false;
+        let adminSettings = loadLocalSettings();
+        let activeHostProfile = {
+            name: 'নাবিলা',
+            label: 'নাবিলা (Nabila)',
+            avatar: baseHostAvatar
+        };
+
+        function renderExtraChatProfilesGrid() {
+            const container = document.getElementById('extraChatProfilesGrid');
+            if (!container) return;
+
+            container.innerHTML = extraChatProfiles.map((profile, idx) => {
+                const imgSrc = profile.avatar || baseHostAvatar;
+                return `
+                <button type="button" onclick="openProfileLiveChat(${idx})"
+                        class="action-btn flex flex-col items-center gap-2 group cursor-pointer bg-transparent border-0 p-0">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${profile.bg} p-0.5 flex items-center justify-center shadow-lg ${profile.shadow} border border-white/20 group-hover:scale-105 transition relative">
+                        <img src="${escapeAttr(imgSrc)}"
+                             onerror="this.src='https://placehold.co/150x150/2e1065/f472b6?text=${escapeAttr(profile.name.slice(0,1))}'"
+                             alt="${escapeAttr(profile.name)}"
+                             class="w-full h-full object-cover rounded-[14px]">
+                        <span class="w-2.5 h-2.5 bg-green-400 rounded-full border-2 border-slate-900 absolute bottom-1 right-1"></span>
+                    </div>
+                    <span class="text-xs font-medium text-white/90 text-center leading-tight">${escapeHTML(profile.name)}</span>
+                </button>
+            `}).join('');
+        }
+
+        function applyActiveHostUI() {
+            const isNabilaOwner = (activeHostProfile && (activeHostProfile.name === 'নাবিলা' || activeHostProfile.name === 'Nabila'));
+            const hostNameEl = document.getElementById('chatHostName');
+            const hostAvatarEl = document.getElementById('chatHostAvatar');
+            const welcomeAvatarEl = document.getElementById('chatWelcomeAvatar');
+            const welcomeTextEl = document.getElementById('chatWelcomeText');
+            const welcomeMetaEl = document.getElementById('chatWelcomeMeta');
+            const msgInputEl = document.getElementById('messageInput');
+            const rateBtnEl = document.getElementById('chatRateListBtn');
+            const ownerBadgeEl = document.getElementById('chatOwnerSupportBadge');
+            const serviceQuickEl = document.getElementById('serviceQuickReplies');
+            const ownerQuickEl = document.getElementById('ownerSupportQuickReplies');
+
+            if (hostNameEl) {
+                hostNameEl.innerHTML = `${escapeHTML(activeHostProfile.name)} <i class="fa-solid fa-circle-check text-blue-400 text-xs"></i>`;
+            }
+            if (hostAvatarEl) hostAvatarEl.src = activeHostProfile.avatar;
+            if (welcomeAvatarEl) welcomeAvatarEl.src = activeHostProfile.avatar;
+
+            if (isNabilaOwner) {
+                if (rateBtnEl) rateBtnEl.classList.add('hidden');
+                if (ownerBadgeEl) ownerBadgeEl.classList.remove('hidden');
+                if (serviceQuickEl) serviceQuickEl.classList.add('hidden');
+                if (ownerQuickEl) ownerQuickEl.classList.remove('hidden');
+                if (welcomeTextEl) {
+                    welcomeTextEl.textContent = "হ্যালো! নাবিলার সাপোর্ট ও অভিযোগ ডেস্কে স্বাগতম। এই আইডিতে কোনো কল সার্ভিস দেওয়া হয় না—কেউ ঠিকমতো সার্ভিস দিয়েছে কি না, সার্ভিস না দিয়ে টাকা মেরে দিয়েছে কি না বা অ্যাপে কোনো সমস্যা হলে প্রমাণসহ এখানে জানান, সমাধান করে দেওয়া হবে। 🛡️";
+                }
+                if (welcomeMetaEl) {
+                    welcomeMetaEl.textContent = "নাবিলা • App Owner & Support";
+                }
+                if (msgInputEl) {
+                    msgInputEl.placeholder = "আপনার সমস্যা বা অভিযোগ লিখুন...";
+                }
+            } else {
+                if (rateBtnEl) rateBtnEl.classList.remove('hidden');
+                if (ownerBadgeEl) ownerBadgeEl.classList.add('hidden');
+                if (serviceQuickEl) serviceQuickEl.classList.remove('hidden');
+                if (ownerQuickEl) ownerQuickEl.classList.add('hidden');
+                if (welcomeTextEl) {
+                    welcomeTextEl.textContent = `হ্যালো! ${activeHostProfile.name}-এর লাইভ চ্যাটে স্বাগতম। আপনি কোন প্যাকেজটি নিতে চান? এখানে মেসেজ লিখুন, সরাসরি রিপ্লাই পাবেন। ❤️`;
+                }
+                if (welcomeMetaEl) {
+                    welcomeMetaEl.textContent = `${activeHostProfile.name} • লাইভ চ্যাট`;
+                }
+                if (msgInputEl) {
+                    msgInputEl.placeholder = `${activeHostProfile.name}-কে মেসেজ লিখুন...`;
+                }
+            }
+        }
+
+        const SOCIAL_STATE_KEY = 'nabila_social_profiles_v1';
+        const SIX_REACTIONS = [
+            { key: 'like', emoji: '👍', label: 'লাইক' },
+            { key: 'love', emoji: '❤️', label: 'লাভ' },
+            { key: 'haha', emoji: '😂', label: 'হাহা' },
+            { key: 'wow', emoji: '😮', label: 'ওয়াও' },
+            { key: 'sad', emoji: '😢', label: 'স্যাড' },
+            { key: 'angry', emoji: '😡', label: 'অ্যাংরি' }
+        ];
+
+        function loadSocialState() {
+            const fallback = {
+                followed: {},
+                userReactions: {},
+                posts: []
+            };
+            try {
+                const raw = localStorage.getItem(SOCIAL_STATE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return {
+                    followed: (parsed && typeof parsed.followed === 'object') ? parsed.followed : {},
+                    userReactions: (parsed && typeof parsed.userReactions === 'object') ? parsed.userReactions : {},
+                    posts: Array.isArray(parsed.posts) ? parsed.posts : []
+                };
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function persistSocialState(state) {
+            try {
+                localStorage.setItem(SOCIAL_STATE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        let socialState = loadSocialState();
+        let activeSocialProfileIndex = null;
+        let draftAdminPostMediaData = '';
+
+        const NABILA_VIP_PROFILE = {
+            name: 'Nabila',
+            displayName: 'নাবিলা (Nabila)',
+            avatar: baseHostAvatar
+        };
+
+        window.openNabilaVipProfile = function() {
+            activeSocialProfileIndex = -1;
+            activeHostProfile = {
+                name: 'নাবিলা',
+                label: 'নাবিলা (Nabila)',
+                avatar: baseHostAvatar
+            };
+            applyActiveHostUI();
+            renderSocialProfileView(-1);
+
+            const homeView = document.getElementById('homeView');
+            const chatView = document.getElementById('chatView');
+            const profileView = document.getElementById('profileView');
+            const rateModal = document.getElementById('rateModal');
+            if (rateModal) rateModal.classList.add('hidden');
+            if (homeView) homeView.classList.add('hidden');
+            if (chatView) chatView.classList.add('hidden');
+            if (profileView) profileView.classList.remove('hidden');
+        };
+
+        function getProfileStats(idx, profile) {
+            const isNabilaOwner = (idx === -1) || (profile && profile.name === 'Nabila');
+            const seed = isNabilaOwner ? 999 : ((idx + 1) * 137);
+            const baseFollowers = isNabilaOwner ? 98500 : (1200 + (seed % 8500));
+            const baseFollowing = isNabilaOwner ? 24 : 1; // 16 profiles follow only Nabila (1)
+            const isFollowed = Boolean(socialState.followed && socialState.followed[profile.name]);
+
+            const profilePosts = (socialState.posts || []).filter(p => p.profileName === profile.name);
+            let totalPostReacts = 0;
+            profilePosts.forEach(p => {
+                const rMap = p.reactions || {};
+                Object.values(rMap).forEach(v => {
+                    totalPostReacts += Number(v || 0);
+                });
+            });
+
+            const baseLikes = isNabilaOwner ? 425000 + totalPostReacts : (3400 + ((seed * 7) % 19000) + totalPostReacts);
+            return {
+                followers: baseFollowers + (isFollowed ? 1 : 0),
+                following: baseFollowing,
+                likes: baseLikes,
+                isFollowed
+            };
+        }
+
+        function formatCompactNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            return String(num);
+        }
+
+        window.openProfileLiveChat = function(index) {
+            const picked = extraChatProfiles[index];
+            if (!picked) return;
+            activeSocialProfileIndex = index;
+            activeHostProfile = {
+                name: picked.name,
+                label: picked.name,
+                avatar: picked.avatar || baseHostAvatar
+            };
+            applyActiveHostUI();
+            renderSocialProfileView(index);
+
+            const homeView = document.getElementById('homeView');
+            const chatView = document.getElementById('chatView');
+            const profileView = document.getElementById('profileView');
+            if (homeView) homeView.classList.add('hidden');
+            if (chatView) chatView.classList.add('hidden');
+            if (profileView) profileView.classList.remove('hidden');
+        };
+
+        window.closeSocialProfileView = function() {
+            const profileView = document.getElementById('profileView');
+            const chatView = document.getElementById('chatView');
+            const homeView = document.getElementById('homeView');
+            if (profileView) profileView.classList.add('hidden');
+            if (chatView) chatView.classList.add('hidden');
+            if (homeView) homeView.classList.remove('hidden');
+        };
+
+        window.openChatFromActiveSocialProfile = function() {
+            const idx = activeSocialProfileIndex;
+            const picked = (idx !== null && extraChatProfiles[idx]) ? extraChatProfiles[idx] : null;
+            if (picked) {
+                activeHostProfile = {
+                    name: picked.name,
+                    label: picked.name,
+                    avatar: picked.avatar || baseHostAvatar
+                };
+                applyActiveHostUI();
+            }
+            const profileView = document.getElementById('profileView');
+            if (profileView) profileView.classList.add('hidden');
+            toggleChatView(true);
+        };
+
+        window.toggleFollowActiveSocialProfile = function() {
+            if (activeSocialProfileIndex === null) return;
+            const profile = extraChatProfiles[activeSocialProfileIndex];
+            if (!profile) return;
+            socialState.followed = socialState.followed || {};
+            socialState.followed[profile.name] = !Boolean(socialState.followed[profile.name]);
+            persistSocialState(socialState);
+            renderSocialProfileView(activeSocialProfileIndex);
+            showToast(
+                socialState.followed[profile.name] ? `${profile.name}-কে ফলো করা হয়েছে!` : `${profile.name}-কে আনফলো করা হয়েছে।`,
+                "fa-heart text-pink-400"
+            );
+        };
+
+        window.reactToProfilePost = function(postId, reactionKey) {
+            const post = (socialState.posts || []).find(p => p.id === postId);
+            if (!post) return;
+            post.reactions = post.reactions || {};
+            socialState.userReactions = socialState.userReactions || {};
+
+            const prevKey = socialState.userReactions[postId];
+            if (prevKey === reactionKey) {
+                post.reactions[reactionKey] = Math.max(0, Number(post.reactions[reactionKey] || 0) - 1);
+                delete socialState.userReactions[postId];
+            } else {
+                if (prevKey) {
+                    post.reactions[prevKey] = Math.max(0, Number(post.reactions[prevKey] || 0) - 1);
+                }
+                post.reactions[reactionKey] = Number(post.reactions[reactionKey] || 0) + 1;
+                socialState.userReactions[postId] = reactionKey;
+            }
+
+            persistSocialState(socialState);
+            if (activeSocialProfileIndex !== null) {
+                renderSocialProfileView(activeSocialProfileIndex);
+            }
+        };
+
+        function renderSocialProfileView(index) {
+            const isNabilaOwner = (index === -1) || (extraChatProfiles[index] && extraChatProfiles[index].name === 'Nabila');
+            const profile = isNabilaOwner ? NABILA_VIP_PROFILE : extraChatProfiles[index];
+            if (!profile) return;
+            const avatarUrl = profile.avatar || baseHostAvatar;
+            const stats = getProfileStats(index, profile);
+
+            const topTitle = document.getElementById('socialTopBarTitle');
+            const avatarEl = document.getElementById('socialProfileAvatar');
+            const nameEl = document.getElementById('socialProfileName');
+            const bioEl = document.getElementById('socialProfileBio');
+            const roleBadge = document.getElementById('socialRoleBadge');
+            const vipShowcase = document.getElementById('socialVipShowcase');
+            const followersEl = document.getElementById('socialFollowersCount');
+            const likesEl = document.getElementById('socialLikesCount');
+            const followingEl = document.getElementById('socialFollowingCount');
+            const followBtn = document.getElementById('socialFollowBtn');
+            const followIcon = document.getElementById('socialFollowIcon');
+            const followLabel = document.getElementById('socialFollowLabel');
+
+            if (topTitle) topTitle.textContent = `${profile.name} • প্রোফাইল`;
+            if (avatarEl) {
+                avatarEl.src = avatarUrl;
+                avatarEl.onerror = function() {
+                    this.src = `https://placehold.co/150x150/2e1065/f472b6?text=${encodeURIComponent(profile.name.slice(0, 1))}`;
+                };
+            }
+            if (nameEl) nameEl.textContent = isNabilaOwner ? profile.displayName : profile.name;
+            if (roleBadge) {
+                if (isNabilaOwner) {
+                    roleBadge.textContent = "Nabila live call app owner";
+                    roleBadge.className = "text-[10px] font-extrabold bg-gradient-to-r from-amber-400/30 via-pink-500/30 to-purple-500/30 text-amber-200 border border-amber-300/60 px-2.5 py-0.5 rounded-full shadow";
+                } else {
+                    roleBadge.textContent = "Live Creator";
+                    roleBadge.className = "text-[10px] bg-pink-500/20 text-pink-200 border border-pink-400/30 px-2 py-0.5 rounded-full";
+                }
+            }
+            if (vipShowcase) {
+                vipShowcase.classList.toggle('hidden', !isNabilaOwner);
+            }
+            if (bioEl) {
+                bioEl.textContent = isNabilaOwner
+                    ? "👑 Nabila live call app owner • এই আইডিতে কোনো কল সার্ভিস দেওয়া হয় না। শুধু যেকোনো সমস্যা সমাধান, সার্ভিস না পাওয়া বা টাকা মেরে দেওয়ার অভিযোগ জানানোর জন্য।"
+                    : `${profile.name} অফিসিয়াল প্রোফাইল • ফলোয়িং: শুধু নাবিলা (1) • লাইভ কল ও ইনবক্সে যুক্ত হোন।`;
+            }
+            if (followersEl) followersEl.textContent = formatCompactNumber(stats.followers);
+            if (likesEl) likesEl.textContent = formatCompactNumber(stats.likes);
+            if (followingEl) followingEl.textContent = formatCompactNumber(stats.following);
+
+            if (followBtn && followIcon && followLabel) {
+                if (stats.isFollowed) {
+                    followBtn.className = "px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-pink-400/50 text-xs font-bold text-pink-200 flex items-center gap-1.5 transition cursor-pointer";
+                    followIcon.className = "fa-solid fa-user-check text-[11px] text-pink-300";
+                    followLabel.textContent = "ফলোয়িং";
+                } else {
+                    followBtn.className = "px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-xs font-bold text-white shadow-lg flex items-center gap-1.5 transition cursor-pointer";
+                    followIcon.className = "fa-solid fa-user-plus text-[11px]";
+                    followLabel.textContent = "ফলো করুন";
+                }
+            }
+
+            const profilePosts = (socialState.posts || [])
+                .filter(p => p.profileName === profile.name)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const countLabel = document.getElementById('socialPostsCountLabel');
+            if (countLabel) countLabel.textContent = String(profilePosts.length);
+
+            const postsContainer = document.getElementById('socialPostsList');
+            if (!postsContainer) return;
+
+            if (profilePosts.length === 0) {
+                postsContainer.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-white/45">
+                        এখনও কোনো ছবি বা ভিডিও পোস্ট করা হয়নি।
+                    </div>
+                `;
+                return;
+            }
+
+            postsContainer.innerHTML = profilePosts.map(post => {
+                const rCounts = post.reactions || {};
+                const selectedReaction = (socialState.userReactions && socialState.userReactions[post.id]) || '';
+                const totalReacts = SIX_REACTIONS.reduce((sum, item) => sum + Number(rCounts[item.key] || 0), 0);
+
+                const mediaHtml = post.mediaType === 'video'
+                    ? `<video controls playsinline src="${escapeAttr(post.mediaUrl)}" class="w-full max-h-64 rounded-xl bg-black border border-white/10 mt-2.5"></video>`
+                    : `<img src="${escapeAttr(post.mediaUrl)}" alt="Post Media" class="w-full max-h-64 object-cover rounded-xl border border-white/10 mt-2.5">`;
+
+                const sixButtonsHtml = SIX_REACTIONS.map(r => {
+                    const c = Number(rCounts[r.key] || 0);
+                    const active = selectedReaction === r.key;
+                    return `
+                        <button type="button" onclick="reactToProfilePost('${escapeAttr(post.id)}', '${r.key}')"
+                                title="${r.label}"
+                                class="flex-1 py-1.5 px-1 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                                    active
+                                        ? 'bg-pink-500/35 border-pink-400 text-white scale-105'
+                                        : 'bg-white/5 hover:bg-white/10 border-white/10 text-white/80'
+                                }">
+                            <span>${r.emoji}</span>
+                            <span>${c}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <img src="${escapeAttr(avatarUrl)}" alt="${escapeAttr(profile.name)}"
+                                     class="w-9 h-9 rounded-full object-cover border border-pink-400/50">
+                                <div>
+                                    <div class="text-xs font-bold text-white">${escapeHTML(profile.name)}</div>
+                                    <div class="text-[10px] text-white/45">${escapeHTML(post.timeText || '')} • ${post.mediaType === 'video' ? 'ভিডিও পোস্ট' : 'ছবি পোস্ট'}</div>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-pink-200 bg-pink-500/15 border border-pink-400/25 px-2 py-0.5 rounded-full">
+                                মোট রিয়্যাক্ট: ${totalReacts}
+                            </span>
+                        </div>
+
+                        ${post.caption ? `<p class="text-xs text-white/90 leading-relaxed">${escapeHTML(post.caption)}</p>` : ''}
+                        ${mediaHtml}
+
+                        <div class="pt-1.5 border-t border-white/10 grid grid-cols-6 gap-1">
+                            ${sixButtonsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateAdminProfileSelect() {
+            const sel = document.getElementById('adminPostProfileSelect');
+            if (!sel) return;
+            const prevVal = sel.value;
+            const allSelectable = [{ name: 'Nabila', label: '👑 Nabila (VIP Owner)' }, ...extraChatProfiles.map((p, idx) => ({ name: p.name, label: `${idx + 1}. ${p.name}` }))];
+            sel.innerHTML = allSelectable.map(item =>
+                `<option value="${escapeAttr(item.name)}">${escapeHTML(item.label)}</option>`
+            ).join('');
+            if (prevVal) sel.value = prevVal;
+        }
+
+        window.handleAdminPostFileSelected = function(event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const maxBytes = file.type.startsWith('video/') ? 5 * 1024 * 1024 : 2.5 * 1024 * 1024;
+            if (file.size > maxBytes) {
+                showToast("ফাইলের সাইজ সীমা অতিক্রম করেছে (ছবি ২.৫MB, ভিডিও ৫MB)।", "fa-circle-exclamation text-amber-400");
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                if (evt.target && typeof evt.target.result === 'string') {
+                    draftAdminPostMediaData = evt.target.result;
+                    const typeSel = document.getElementById('adminPostMediaType');
+                    if (typeSel) {
+                        typeSel.value = file.type.startsWith('video/') ? 'video' : 'image';
+                    }
+                    const lbl = document.getElementById('adminPostFileLabel');
+                    if (lbl) lbl.textContent = file.name || 'ফাইল যুক্ত';
+                    showToast("ফাইল রেডি হয়েছে, পোস্ট পাবলিশ করুন।", "fa-circle-check text-green-400");
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.publishAdminProfilePost = function() {
+            const profileName = document.getElementById('adminPostProfileSelect')?.value || extraChatProfiles[0].name;
+            const mediaType = document.getElementById('adminPostMediaType')?.value || 'image';
+            const typedUrl = document.getElementById('adminPostUrlInput')?.value.trim() || '';
+            const caption = document.getElementById('adminPostCaptionInput')?.value.trim() || '';
+            const finalMediaUrl = draftAdminPostMediaData || typedUrl;
+
+            if (!finalMediaUrl) {
+                showToast("ছবি বা ভিডিও ফাইল দিন অথবা লিংক লিখুন।", "fa-circle-exclamation text-amber-400");
+                return;
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+            const newPost = {
+                id: 'post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                profileName,
+                mediaType,
+                mediaUrl: finalMediaUrl,
+                caption,
+                timeText: timeString,
+                createdAt: Date.now(),
+                reactions: { like: 0, love: 0, haha: 0, wow: 0, sad: 0, angry: 0 }
+            };
+
+            socialState.posts = socialState.posts || [];
+            socialState.posts.unshift(newPost);
+            persistSocialState(socialState);
+
+            draftAdminPostMediaData = '';
+            const fileInp = document.getElementById('adminPostFileInput');
+            const fileLbl = document.getElementById('adminPostFileLabel');
+            const urlInp = document.getElementById('adminPostUrlInput');
+            const capInp = document.getElementById('adminPostCaptionInput');
+            if (fileInp) fileInp.value = '';
+            if (fileLbl) fileLbl.textContent = 'ফাইল নিন';
+            if (urlInp) urlInp.value = '';
+            if (capInp) capInp.value = '';
+
+            renderAdminPostsList();
+            if (activeSocialProfileIndex !== null && extraChatProfiles[activeSocialProfileIndex]?.name === profileName) {
+                renderSocialProfileView(activeSocialProfileIndex);
+            }
+            showToast(`${profileName}-এর প্রোফাইলে পোস্ট যুক্ত হয়েছে!`, "fa-circle-check text-green-400");
+        };
+
+        window.deleteAdminProfilePost = function(postId) {
+            socialState.posts = (socialState.posts || []).filter(p => p.id !== postId);
+            persistSocialState(socialState);
+            renderAdminPostsList();
+            if (activeSocialProfileIndex !== null) {
+                renderSocialProfileView(activeSocialProfileIndex);
+            }
+            showToast("পোস্ট মুছে ফেলা হয়েছে।", "fa-trash text-amber-300");
+        };
+
+        function renderAdminPostsList() {
+            populateAdminProfileSelect();
+            const sel = document.getElementById('adminPostProfileSelect');
+            const listBox = document.getElementById('adminProfilePostsList');
+            if (!sel || !listBox) return;
+
+            const targetName = sel.value || extraChatProfiles[0].name;
+            const posts = (socialState.posts || [])
+                .filter(p => p.profileName === targetName)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            if (posts.length === 0) {
+                listBox.innerHTML = `<div class="p-4 rounded-xl bg-white/5 border border-white/10 text-center text-xs text-white/40">${escapeHTML(targetName)}-এর কোনো পোস্ট নেই।</div>`;
+                return;
+            }
+
+            listBox.innerHTML = posts.map(p => `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-pink-200 truncate">${escapeHTML(p.profileName)} • ${p.mediaType === 'video' ? 'ভিডিও' : 'ছবি'}</div>
+                        <div class="text-[11px] text-white/75 truncate mt-0.5">${escapeHTML(p.caption || 'ক্যাপশন নেই')}</div>
+                    </div>
+                    <button type="button" onclick="deleteAdminProfilePost('${escapeAttr(p.id)}')"
+                            class="px-2.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-[11px] text-red-200 cursor-pointer shrink-0">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function getOrCreateLocalUserId() {
+            const key = 'nabila_guest_uid_v1';
+            try {
+                let id = localStorage.getItem(key);
+                if (!id) {
+                    id = 'guest-' + Math.random().toString(36).slice(2, 8);
+                    localStorage.setItem(key, id);
+                }
+                return id;
+            } catch (e) {
+                return 'guest-user';
+            }
+        }
+
+        function getOrCreateDeviceId() {
+            try {
+                let dId = localStorage.getItem(DEVICE_ID_KEY);
+                if (!dId) {
+                    const rawSig = [
+                        navigator.userAgent || '',
+                        navigator.language || '',
+                        screen.width || 0,
+                        screen.height || 0
+                    ].join('|');
+                    let hash = 0;
+                    for (let i = 0; i < rawSig.length; i++) {
+                        hash = ((hash << 5) - hash) + rawSig.charCodeAt(i);
+                        hash |= 0;
+                    }
+                    dId = 'dev-' + Math.abs(hash).toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+                    localStorage.setItem(DEVICE_ID_KEY, dId);
+                }
+                return dId;
+            } catch (e) {
+                return 'dev-default';
+            }
+        }
+
+        function loadLocalSettings() {
+            const fallback = {
+                adminPin: '2026',
+                liveStatus: 'online',
+                noticeActive: false,
+                noticeText: '',
+                profileSubtitle: 'Nabila live call app owner • সাপোর্ট ও সমস্যা সমাধান',
+                payment: {
+                    bkash: '01954038547',
+                    nagad: '01954038547',
+                    instruction: 'Send Money করে TrxID বা স্ক্রিনশট মেসেজে পাঠান।'
+                },
+                links: {
+                    whatsapp: 'https://api.whatsapp.com/send?phone=8801954038547&text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%20%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A7%8B',
+                    facebook: 'https://www.facebook.com/share/1E17oN4drJ/',
+                    instagram: 'https://www.instagram.com/nabila.video.call?lqvp=MThpdjR6bzZjenB6bQ==',
+                    imo: 'https://imo.im/'
+                },
+                packages: [...defaultPackages],
+                blockedIds: [],
+                customerTags: {},
+                customerNotes: {}
+            };
+            try {
+                const raw = localStorage.getItem(LOCAL_SETTINGS_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return {
+                    adminPin: parsed.adminPin || '2026',
+                    liveStatus: parsed.liveStatus || 'online',
+                    noticeActive: Boolean(parsed.noticeActive),
+                    noticeText: parsed.noticeText || '',
+                    profileSubtitle: parsed.profileSubtitle || fallback.profileSubtitle,
+                    payment: {
+                        bkash: (parsed.payment && parsed.payment.bkash) || fallback.payment.bkash,
+                        nagad: (parsed.payment && parsed.payment.nagad) || fallback.payment.nagad,
+                        instruction: (parsed.payment && parsed.payment.instruction) || fallback.payment.instruction
+                    },
+                    links: {
+                        whatsapp: (parsed.links && parsed.links.whatsapp) || fallback.links.whatsapp,
+                        facebook: (parsed.links && parsed.links.facebook) || fallback.links.facebook,
+                        instagram: (parsed.links && parsed.links.instagram) || fallback.links.instagram,
+                        imo: (parsed.links && parsed.links.imo) || fallback.links.imo
+                    },
+                    packages: Array.isArray(parsed.packages) && parsed.packages.length > 0 ? parsed.packages : [...defaultPackages],
+                    blockedIds: Array.isArray(parsed.blockedIds) ? parsed.blockedIds : [],
+                    customerTags: parsed.customerTags && typeof parsed.customerTags === 'object' ? parsed.customerTags : {},
+                    customerNotes: parsed.customerNotes && typeof parsed.customerNotes === 'object' ? parsed.customerNotes : {}
+                };
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function persistLocalSettings(settings) {
+            try {
+                localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(settings));
+            } catch (e) {}
+        }
+
+        async function saveGlobalSettings() {
+            persistLocalSettings(adminSettings);
+            applyGlobalSettingsUI();
+            renderPackages();
+            renderAdminPackagesEditor();
+            renderBlockedList();
+            updateStatsUI();
+
+            if (db) {
+                try {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'main_config');
+                    await setDoc(settingsRef, {
+                        adminPin: adminSettings.adminPin,
+                        liveStatus: adminSettings.liveStatus,
+                        noticeActive: adminSettings.noticeActive,
+                        noticeText: adminSettings.noticeText,
+                        profileSubtitle: adminSettings.profileSubtitle,
+                        payment: adminSettings.payment,
+                        links: adminSettings.links,
+                        packages: adminSettings.packages,
+                        blockedIds: adminSettings.blockedIds,
+                        customerTags: adminSettings.customerTags,
+                        customerNotes: adminSettings.customerNotes,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (e) {
+                    console.warn("Firestore settings sync skipped/failed:", e);
+                }
+            }
+        }
+
+        function applyGlobalSettingsUI() {
+            const badge = document.getElementById('statusBadge');
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+            const chatSub = document.getElementById('chatSubStatus');
+
+            if (badge && dot && text) {
+                badge.classList.remove('bg-green-500/20', 'border-green-500/30', 'text-green-300', 'bg-amber-500/20', 'border-amber-500/30', 'text-amber-300', 'bg-rose-500/20', 'border-rose-500/30', 'text-rose-300');
+                dot.classList.remove('bg-green-500', 'bg-amber-500', 'bg-rose-500');
+
+                if (adminSettings.liveStatus === 'busy') {
+                    badge.classList.add('bg-amber-500/20', 'border-amber-500/30', 'text-amber-300');
+                    dot.classList.add('bg-amber-500');
+                    text.textContent = 'ব্যস্ত';
+                    if (chatSub) chatSub.textContent = 'Busy • কিছুক্ষণ পর রিপ্লাই পাবেন';
+                } else if (adminSettings.liveStatus === 'offline') {
+                    badge.classList.add('bg-rose-500/20', 'border-rose-500/30', 'text-rose-300');
+                    dot.classList.add('bg-rose-500');
+                    text.textContent = 'অফলাইন';
+                    if (chatSub) chatSub.textContent = 'Offline • মেসেজ রেখে যান';
+                } else {
+                    badge.classList.add('bg-green-500/20', 'border-green-500/30', 'text-green-300');
+                    dot.classList.add('bg-green-500');
+                    text.textContent = 'অনলাইন';
+                    if (chatSub) chatSub.textContent = 'Active Now • মেসেঞ্জার চ্যাট';
+                }
+            }
+
+            const subEl = document.getElementById('profileSubtitleText');
+            if (subEl && adminSettings.profileSubtitle) {
+                subEl.textContent = adminSettings.profileSubtitle;
+            }
+
+            const noticeBar = document.getElementById('liveNoticeBar');
+            const noticeText = document.getElementById('liveNoticeText');
+            if (noticeBar && noticeText) {
+                if (adminSettings.noticeActive && adminSettings.noticeText.trim()) {
+                    noticeText.textContent = adminSettings.noticeText.trim();
+                    noticeBar.classList.remove('hidden');
+                } else {
+                    noticeBar.classList.add('hidden');
+                }
+            }
+
+            if (adminSettings.links) {
+                const wa = document.getElementById('whatsappLink');
+                const fb = document.getElementById('facebookLink');
+                const ig = document.getElementById('instagramLink');
+                const imo = document.getElementById('imoLink');
+                if (wa && adminSettings.links.whatsapp) wa.href = adminSettings.links.whatsapp;
+                if (fb && adminSettings.links.facebook) fb.href = adminSettings.links.facebook;
+                if (ig && adminSettings.links.instagram) ig.href = adminSettings.links.instagram;
+                if (imo && adminSettings.links.imo) imo.href = adminSettings.links.imo;
+            }
+
+            const payNumEl = document.getElementById('paymentNumbersDisplay');
+            const payInstEl = document.getElementById('paymentInstructionDisplay');
+            if (payNumEl && adminSettings.payment) {
+                payNumEl.textContent = `bKash: ${adminSettings.payment.bkash || '-'} | Nagad: ${adminSettings.payment.nagad || '-'}`;
+            }
+            if (payInstEl && adminSettings.payment) {
+                payInstEl.textContent = adminSettings.payment.instruction || '';
+            }
+
+            const noticeCheckbox = document.getElementById('noticeActiveCheckbox');
+            const noticeInput = document.getElementById('adminNoticeInput');
+            const subtitleInput = document.getElementById('adminSubtitleInput');
+            if (noticeCheckbox && document.activeElement !== noticeCheckbox) {
+                noticeCheckbox.checked = Boolean(adminSettings.noticeActive);
+            }
+            if (noticeInput && document.activeElement !== noticeInput) {
+                noticeInput.value = adminSettings.noticeText || '';
+            }
+            if (subtitleInput && document.activeElement !== subtitleInput) {
+                subtitleInput.value = adminSettings.profileSubtitle || '';
+            }
+
+            const bkashInp = document.getElementById('payBkashInput');
+            const nagadInp = document.getElementById('payNagadInput');
+            const instInp = document.getElementById('payInstructionInput');
+            const waInp = document.getElementById('linkWhatsappInput');
+            const fbInp = document.getElementById('linkFacebookInput');
+            const igInp = document.getElementById('linkInstagramInput');
+            const imoInp = document.getElementById('linkImoInput');
+
+            if (bkashInp && document.activeElement !== bkashInp) bkashInp.value = (adminSettings.payment && adminSettings.payment.bkash) || '';
+            if (nagadInp && document.activeElement !== nagadInp) nagadInp.value = (adminSettings.payment && adminSettings.payment.nagad) || '';
+            if (instInp && document.activeElement !== instInp) instInp.value = (adminSettings.payment && adminSettings.payment.instruction) || '';
+            if (waInp && document.activeElement !== waInp) waInp.value = (adminSettings.links && adminSettings.links.whatsapp) || '';
+            if (fbInp && document.activeElement !== fbInp) fbInp.value = (adminSettings.links && adminSettings.links.facebook) || '';
+            if (igInp && document.activeElement !== igInp) igInp.value = (adminSettings.links && adminSettings.links.instagram) || '';
+            if (imoInp && document.activeElement !== imoInp) imoInp.value = (adminSettings.links && adminSettings.links.imo) || '';
+
+            checkUserOrDeviceBlocked();
+        }
+
+        function checkUserOrDeviceBlocked() {
+            if (isSecretAdmin) return;
+            const blockedSet = new Set(adminSettings.blockedIds || []);
+            const activeUserId = (currentUser && currentUser.uid) ? currentUser.uid : getOrCreateLocalUserId();
+            const isBlocked = blockedSet.has(activeUserId) || blockedSet.has(deviceId);
+
+            const blockedScreen = document.getElementById('blockedScreen');
+            const homeView = document.getElementById('homeView');
+            const chatView = document.getElementById('chatView');
+            const idLabel = document.getElementById('blockedDeviceIdLabel');
+
+            if (idLabel) idLabel.textContent = `${activeUserId} / ${deviceId}`;
+
+            if (isBlocked) {
+                if (blockedScreen) blockedScreen.classList.remove('hidden');
+                if (homeView) homeView.classList.add('hidden');
+                if (chatView) chatView.classList.add('hidden');
+            } else {
+                if (blockedScreen) blockedScreen.classList.add('hidden');
+            }
+        }
+
+        function loadUserProfile() {
+            const fallback = {
+                name: 'অতিথি ইউজার',
+                avatar: presetAvatars[0].url
+            };
+            try {
+                const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return {
+                    name: (parsed && parsed.name && String(parsed.name).trim()) ? String(parsed.name).trim() : fallback.name,
+                    avatar: (parsed && parsed.avatar && String(parsed.avatar).trim()) ? String(parsed.avatar).trim() : fallback.avatar
+                };
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function persistUserProfile(profile) {
+            try {
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+            } catch (e) {}
+        }
+
+        function loadLocalMessages() {
+            try {
+                const raw = localStorage.getItem(LOCAL_MESSAGES_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function persistLocalMessages(msgs) {
+            try {
+                localStorage.setItem(LOCAL_MESSAGES_KEY, JSON.stringify(msgs));
+            } catch (e) {}
+        }
+
+        function renderPresetAvatars() {
+            const container = document.getElementById('presetAvatarsContainer');
+            if (!container) return;
+            container.innerHTML = presetAvatars.map((item, idx) => `
+                <button type="button" onclick="selectPresetAvatar(${idx})"
+                        class="p-0.5 rounded-xl border ${draftAvatar === item.url ? 'border-pink-400 bg-pink-500/20' : 'border-white/15 bg-white/5'} hover:border-pink-300 transition cursor-pointer">
+                    <img src="${item.url}" alt="${item.label}" class="w-full aspect-square rounded-[10px] object-cover">
+                </button>
+            `).join('');
+        }
+
+        function applyUserProfileUI() {
+            const nameEl = document.getElementById('userProfileName');
+            const avatarEl = document.getElementById('userProfileAvatar');
+            const chatNameEl = document.getElementById('chatSenderPreviewName');
+            const chatAvatarEl = document.getElementById('chatSenderPreviewAvatar');
+
+            if (nameEl) nameEl.textContent = userProfile.name;
+            if (avatarEl) avatarEl.src = userProfile.avatar;
+            if (chatNameEl) chatNameEl.textContent = userProfile.name;
+            if (chatAvatarEl) chatAvatarEl.src = userProfile.avatar;
+        }
+
+        window.toggleUserProfileEditor = function(forceOpen = null) {
+            const editor = document.getElementById('userProfileEditor');
+            if (!editor) return;
+            const shouldOpen = forceOpen !== null ? forceOpen : editor.classList.contains('hidden');
+
+            if (shouldOpen) {
+                draftAvatar = userProfile.avatar;
+                const nameInput = document.getElementById('customNameInput');
+                const urlInput = document.getElementById('customAvatarUrlInput');
+                if (nameInput) nameInput.value = userProfile.name;
+                if (urlInput) {
+                    urlInput.value = userProfile.avatar.startsWith('data:') ? '' : userProfile.avatar;
+                }
+                renderPresetAvatars();
+                editor.classList.remove('hidden');
+            } else {
+                editor.classList.add('hidden');
+            }
+        };
+
+        window.selectPresetAvatar = function(index) {
+            const chosen = presetAvatars[index];
+            if (!chosen) return;
+            draftAvatar = chosen.url;
+            const urlInput = document.getElementById('customAvatarUrlInput');
+            if (urlInput) urlInput.value = chosen.url;
+            renderPresetAvatars();
+        };
+
+        window.handleAvatarFileUpload = function(event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast("অনুগ্রহ করে একটি সঠিক ছবি নির্বাচন করুন।", "fa-circle-exclamation text-red-400");
+                return;
+            }
+            if (file.size > 1.5 * 1024 * 1024) {
+                showToast("ছবির সাইজ ১.৫ MB এর কম রাখুন।", "fa-circle-exclamation text-amber-400");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(loadEvent) {
+                if (loadEvent.target && typeof loadEvent.target.result === 'string') {
+                    draftAvatar = loadEvent.target.result;
+                    const urlInput = document.getElementById('customAvatarUrlInput');
+                    if (urlInput) urlInput.value = '';
+                    renderPresetAvatars();
+                    showToast("ডিভাইস থেকে ছবি যুক্ত হয়েছে। সেভ করুন।", "fa-image text-pink-400");
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveUserProfile = function() {
+            const nameInput = document.getElementById('customNameInput');
+            const urlInput = document.getElementById('customAvatarUrlInput');
+
+            const newName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'অতিথি ইউজার';
+            const typedUrl = urlInput ? urlInput.value.trim() : '';
+            const finalAvatar = typedUrl ? typedUrl : (draftAvatar || presetAvatars[0].url);
+
+            userProfile = {
+                name: newName,
+                avatar: finalAvatar
+            };
+            persistUserProfile(userProfile);
+            applyUserProfileUI();
+            toggleUserProfileEditor(false);
+            refreshMessagesUI();
+            showToast("আপনার নাম ও ছবি সেভ হয়েছে!", "fa-circle-check text-green-400");
+        };
+
+        window.toggleBannerAnimation = function() {
+            const banner = document.getElementById('nabilaBanner');
+            const icon = document.getElementById('bannerAnimIcon');
+            const label = document.getElementById('bannerAnimLabel');
+            if (!banner || !icon || !label) return;
+
+            bannerPaused = !bannerPaused;
+            if (bannerPaused) {
+                banner.classList.add('paused');
+                icon.className = 'fa-solid fa-play text-[9px]';
+                label.textContent = 'চালু';
+            } else {
+                banner.classList.remove('paused');
+                icon.className = 'fa-solid fa-pause text-[9px]';
+                label.textContent = 'বিরতি';
+            }
+        };
+
+        function renderPackages() {
+            const container = document.getElementById('packagesList');
+            if (!container) return;
+            const pkgs = adminSettings.packages || defaultPackages;
+            container.innerHTML = pkgs.map(pkg => `
+                <div onclick="selectPackage('${escapeAttr(pkg.duration)} - ${escapeAttr(pkg.price)}')"
+                     class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 transition cursor-pointer group">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-video text-pink-400 text-xs"></i>
+                        <span class="text-xs sm:text-sm font-semibold text-white">${escapeHTML(pkg.duration)}</span>
+                        ${pkg.badge ? `<span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full">${escapeHTML(pkg.badge)}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-amber-300">${escapeHTML(pkg.price)}</span>
+                        <i class="fa-solid fa-paper-plane text-[10px] text-white/40 group-hover:text-pink-400"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminPackagesEditor() {
+            const container = document.getElementById('adminPackagesEditorList');
+            if (!container) return;
+            const pkgs = adminSettings.packages || [];
+            container.innerHTML = pkgs.map((pkg, idx) => `
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-1.5">
+                    <div class="flex-1 grid grid-cols-3 gap-1">
+                        <input type="text" id="pkgDur-${idx}" value="${escapeAttr(pkg.duration)}"
+                               class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white">
+                        <input type="text" id="pkgPrice-${idx}" value="${escapeAttr(pkg.price)}"
+                               class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-amber-300 font-semibold">
+                        <input type="text" id="pkgBadge-${idx}" value="${escapeAttr(pkg.badge || '')}" placeholder="ব্যাজ"
+                               class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-pink-200">
+                    </div>
+                    <button type="button" onclick="updatePackageRow(${idx})"
+                            class="px-2 py-1.5 rounded-lg bg-pink-500/25 hover:bg-pink-500/40 border border-pink-400/40 text-[10px] text-pink-200 cursor-pointer">
+                        সেভ
+                    </button>
+                    <button type="button" onclick="deletePackageRow(${idx})"
+                            class="px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-[10px] text-red-200 cursor-pointer">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.updatePackageRow = function(idx) {
+            const durEl = document.getElementById(`pkgDur-${idx}`);
+            const priceEl = document.getElementById(`pkgPrice-${idx}`);
+            const badgeEl = document.getElementById(`pkgBadge-${idx}`);
+            if (!durEl || !priceEl || !adminSettings.packages[idx]) return;
+            adminSettings.packages[idx].duration = durEl.value.trim() || adminSettings.packages[idx].duration;
+            adminSettings.packages[idx].price = priceEl.value.trim() || adminSettings.packages[idx].price;
+            const bVal = badgeEl ? badgeEl.value.trim() : '';
+            if (bVal) {
+                adminSettings.packages[idx].badge = bVal;
+            } else {
+                delete adminSettings.packages[idx].badge;
+            }
+            saveGlobalSettings();
+            showToast("প্যাকেজ আপডেট হয়েছে।", "fa-circle-check text-green-400");
+        };
+
+        window.deletePackageRow = function(idx) {
+            if (!Array.isArray(adminSettings.packages)) return;
+            adminSettings.packages.splice(idx, 1);
+            saveGlobalSettings();
+            showToast("প্যাকেজ মুছে ফেলা হয়েছে।", "fa-trash text-amber-300");
+        };
+
+        window.addNewPackage = function() {
+            const durInput = document.getElementById('newPkgDuration');
+            const priceInput = document.getElementById('newPkgPrice');
+            const badgeInput = document.getElementById('newPkgBadge');
+            const duration = durInput ? durInput.value.trim() : '';
+            const price = priceInput ? priceInput.value.trim() : '';
+            const badge = badgeInput ? badgeInput.value.trim() : '';
+            if (!duration || !price) {
+                showToast("সময় এবং দাম উভয়ই লিখুন।", "fa-circle-exclamation text-amber-400");
+                return;
+            }
+            const item = { duration, price };
+            if (badge) item.badge = badge;
+            adminSettings.packages.push(item);
+            if (durInput) durInput.value = '';
+            if (priceInput) priceInput.value = '';
+            if (badgeInput) badgeInput.value = '';
+            saveGlobalSettings();
+            showToast("নতুন প্যাকেজ যুক্ত হয়েছে।", "fa-circle-check text-green-400");
+        };
+
+        window.setLiveStatus = function(status) {
+            adminSettings.liveStatus = status;
+            saveGlobalSettings();
+            showToast("লাইভ স্ট্যাটাস আপডেট হয়েছে।", "fa-circle-check text-green-400");
+        };
+
+        window.saveNoticeSettings = function() {
+            const checkbox = document.getElementById('noticeActiveCheckbox');
+            const input = document.getElementById('adminNoticeInput');
+            const subInput = document.getElementById('adminSubtitleInput');
+            adminSettings.noticeActive = Boolean(checkbox && checkbox.checked);
+            adminSettings.noticeText = input ? input.value.trim() : '';
+            if (subInput && subInput.value.trim()) {
+                adminSettings.profileSubtitle = subInput.value.trim();
+            }
+            saveGlobalSettings();
+            showToast("নোটিস ও প্রোফাইল তথ্য সেভ হয়েছে।", "fa-bullhorn text-amber-300");
+        };
+
+        window.savePaymentAndLinks = function() {
+            const bkash = document.getElementById('payBkashInput')?.value.trim() || '';
+            const nagad = document.getElementById('payNagadInput')?.value.trim() || '';
+            const inst = document.getElementById('payInstructionInput')?.value.trim() || '';
+            const wa = document.getElementById('linkWhatsappInput')?.value.trim() || '';
+            const fb = document.getElementById('linkFacebookInput')?.value.trim() || '';
+            const ig = document.getElementById('linkInstagramInput')?.value.trim() || '';
+            const imo = document.getElementById('linkImoInput')?.value.trim() || '';
+
+            adminSettings.payment = {
+                bkash: bkash || adminSettings.payment.bkash,
+                nagad: nagad || adminSettings.payment.nagad,
+                instruction: inst || adminSettings.payment.instruction
+            };
+            adminSettings.links = {
+                whatsapp: wa || adminSettings.links.whatsapp,
+                facebook: fb || adminSettings.links.facebook,
+                instagram: ig || adminSettings.links.instagram,
+                imo: imo || adminSettings.links.imo
+            };
+            saveGlobalSettings();
+            showToast("পেমেন্ট ও লিংক সেটিংস সেভ হয়েছে।", "fa-circle-check text-green-400");
+        };
+
+        window.toggleBlockSelectedCustomer = function(includeDevice) {
+            if (!selectedCustomerId) return;
+            const set = new Set(adminSettings.blockedIds || []);
+            set.add(selectedCustomerId);
+
+            if (includeDevice) {
+                const msgWithDevice = [...allMessages].reverse().find(m => m.roomId === selectedCustomerId && m.deviceId);
+                if (msgWithDevice && msgWithDevice.deviceId) {
+                    set.add(msgWithDevice.deviceId);
+                }
+            }
+
+            adminSettings.blockedIds = Array.from(set);
+            saveGlobalSettings();
+            showToast(includeDevice ? "ইউজার ও ডিভাইস ব্লক করা হয়েছে।" : "ইউজার ব্লক করা হয়েছে।", "fa-ban text-red-400");
+        };
+
+        window.manualBlockId = function() {
+            const input = document.getElementById('manualBlockIdInput');
+            const val = input ? input.value.trim() : '';
+            if (!val) return;
+            const set = new Set(adminSettings.blockedIds || []);
+            set.add(val);
+            adminSettings.blockedIds = Array.from(set);
+            if (input) input.value = '';
+            saveGlobalSettings();
+            showToast("আইডি ব্লক লিস্টে যুক্ত হয়েছে।", "fa-ban text-red-400");
+        };
+
+        window.unblockId = function(targetId) {
+            adminSettings.blockedIds = (adminSettings.blockedIds || []).filter(id => id !== targetId);
+            saveGlobalSettings();
+            showToast("আনব্লক করা হয়েছে।", "fa-circle-check text-green-400");
+        };
+
+        function renderBlockedList() {
+            const container = document.getElementById('blockedItemsList');
+            if (!container) return;
+            const list = adminSettings.blockedIds || [];
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-xs text-white/40 text-center py-4">কোনো আইডি ব্লক করা নেই।</div>`;
+                return;
+            }
+            container.innerHTML = list.map(id => `
+                <div class="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono text-red-200 truncate">${escapeHTML(id)}</span>
+                    <button type="button" onclick="unblockId('${escapeAttr(id)}')"
+                            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-white cursor-pointer shrink-0">
+                        আনব্লক
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.updateCustomerStatus = function(tagVal) {
+            if (!selectedCustomerId) return;
+            adminSettings.customerTags = adminSettings.customerTags || {};
+            adminSettings.customerTags[selectedCustomerId] = tagVal;
+            saveGlobalSettings();
+            showToast(`স্ট্যাটাস "${tagVal}" সেট হয়েছে।`, "fa-tag text-pink-300");
+        };
+
+        window.saveCustomerPrivateNote = function(noteVal) {
+            if (!selectedCustomerId) return;
+            adminSettings.customerNotes = adminSettings.customerNotes || {};
+            adminSettings.customerNotes[selectedCustomerId] = noteVal.trim();
+            saveGlobalSettings();
+            showToast("কাস্টমার নোট সেভ হয়েছে।", "fa-note-sticky text-amber-300");
+        };
+
+        window.deleteSelectedThread = async function() {
+            if (!selectedCustomerId) return;
+            const targetRoom = selectedCustomerId;
+            const matching = allMessages.filter(m => m.roomId === targetRoom);
+            allMessages = allMessages.filter(m => m.roomId !== targetRoom);
+            persistLocalMessages(allMessages);
+
+            if (db) {
+                for (const m of matching) {
+                    if (m.id && !String(m.id).startsWith('local-')) {
+                        try {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages', m.id));
+                        } catch (e) {
+                            console.warn("Delete doc failed:", e);
+                        }
+                    }
+                }
+            }
+
+            closeAdminConversation();
+            refreshMessagesUI();
+            showToast("চ্যাট থ্রেড মুছে ফেলা হয়েছে।", "fa-trash text-amber-300");
+        };
+
+        window.updateAdminPin = function() {
+            const inp = document.getElementById('newAdminPinInput');
+            const newPin = inp ? inp.value.trim() : '';
+            if (!newPin || newPin.length < 4) {
+                showToast("অন্তত ৪ ডিজিটের নতুন PIN লিখুন।", "fa-circle-exclamation text-amber-400");
+                return;
+            }
+            adminSettings.adminPin = newPin;
+            if (inp) inp.value = '';
+            saveGlobalSettings();
+            showToast("নতুন অ্যাডমিন PIN সেভ হয়েছে।", "fa-shield-halved text-green-400");
+        };
+
+        window.exportBackupJson = function() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                settings: adminSettings,
+                messagesCount: allMessages.length,
+                messages: allMessages
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nabila-live-call-backup-${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে।", "fa-download text-green-400");
+        };
+
+        window.fillAdminReply = function(text) {
+            const input = document.getElementById('adminReplyInput');
+            if (!input) return;
+            input.value = text;
+            input.focus();
+        };
+
+        window.handleAdminPinSubmit = function(event) {
+            event.preventDefault();
+            const pinInput = document.getElementById('adminPinInput');
+            const entered = pinInput ? pinInput.value.trim() : '';
+            const expectedPin = adminSettings.adminPin || '2026';
+            if (entered === expectedPin) {
+                adminUnlocked = true;
+                document.getElementById('adminPinLock').classList.add('hidden');
+                document.getElementById('adminUnlockedContent').classList.remove('hidden');
+                applyGlobalSettingsUI();
+                renderAdminPackagesEditor();
+                renderBlockedList();
+                updateStatsUI();
+                refreshMessagesUI();
+            } else {
+                showToast("ভুল PIN! আবার চেষ্টা করুন।", "fa-circle-exclamation text-red-400");
+            }
+        };
+
+        window.switchAdminTab = function(tabName) {
+            ['inbox', 'notice', 'rates', 'payment', 'block', 'security', 'posts'].forEach(t => {
+                const pane = document.getElementById(`adminTab-${t}`);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (pane) pane.classList.toggle('hidden', t !== tabName);
+                if (btn) {
+                    if (t === tabName) {
+                        btn.className = "py-1.5 rounded-lg text-[11px] font-semibold bg-pink-500/30 text-pink-200 border border-pink-400/40 cursor-pointer";
+                    } else {
+                        btn.className = "py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-white/70 border border-white/10 cursor-pointer";
+                    }
+                }
+            });
+
+            if (tabName === 'rates') renderAdminPackagesEditor();
+            if (tabName === 'block') renderBlockedList();
+            if (tabName === 'notice' || tabName === 'payment') applyGlobalSettingsUI();
+            if (tabName === 'posts') renderAdminPostsList();
+        };
+
+        function updateStatsUI() {
+            const totalMsgsEl = document.getElementById('statTotalMessages');
+            const totalThreadsEl = document.getElementById('statTotalThreads');
+            const blockedCountEl = document.getElementById('statBlockedCount');
+
+            const uniqueRooms = new Set(allMessages.map(m => m.roomId).filter(Boolean));
+            if (totalMsgsEl) totalMsgsEl.textContent = String(allMessages.length);
+            if (totalThreadsEl) totalThreadsEl.textContent = String(uniqueRooms.size);
+            if (blockedCountEl) blockedCountEl.textContent = String((adminSettings.blockedIds || []).length);
+        }
+
+        if (isSecretAdmin) {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('chatView').classList.add('hidden');
+            document.getElementById('adminPanelView').classList.remove('hidden');
+        }
+
+        function getHostThreadKey(hostName) {
+            return (hostName && String(hostName).trim()) ? String(hostName).trim() : 'নাবিলা';
+        }
+
+        function refreshMessagesUI() {
+            const activeUid = (currentUser && currentUser.uid) ? currentUser.uid : getOrCreateLocalUserId();
+            const activeHostKey = getHostThreadKey(activeHostProfile && activeHostProfile.name);
+
+            const scopedMessages = isSecretAdmin
+                ? allMessages
+                : allMessages.filter(m => {
+                    if (m.roomId !== activeUid) return false;
+                    const msgHostKey = getHostThreadKey(m.hostName);
+                    return msgHostKey === activeHostKey;
+                });
+
+            const sorted = [...scopedMessages].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            updateStatsUI();
+            if (isSecretAdmin && adminUnlocked) {
+                renderAdminInbox(allMessages.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)));
+                if (selectedCustomerId) {
+                    renderAdminConversation(selectedCustomerId, allMessages.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)));
+                }
+            } else if (!isSecretAdmin) {
+                renderCustomerMessages(sorted);
+            }
+        }
+
+        if (firebaseConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                try {
+                    getAnalytics(app);
+                } catch (analyticsErr) {
+                    console.warn("Analytics skipped:", analyticsErr);
+                }
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                const initAuth = async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (err) {
+                        console.error("Auth error:", err);
+                        refreshMessagesUI();
+                    }
+                };
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUser = user;
+                        checkUserOrDeviceBlocked();
+                        listenToMessages();
+                        listenToSettings();
+                    }
+                });
+
+                initAuth();
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                refreshMessagesUI();
+            }
+        } else {
+            refreshMessagesUI();
+        }
+
+        function listenToMessages() {
+            if (!currentUser || !db) return;
+            const messagesCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
+            const targetQuery = isSecretAdmin
+                ? messagesCol
+                : query(messagesCol, where('roomId', '==', currentUser.uid));
+
+            onSnapshot(targetQuery, (snapshot) => {
+                const msgs = [];
+                snapshot.forEach((d) => {
+                    const data = d.data();
+                    if (!isSecretAdmin && data.roomId !== currentUser.uid) return;
+                    msgs.push({ id: d.id, ...data });
+                });
+                allMessages = msgs;
+                refreshMessagesUI();
+            }, (error) => {
+                console.error("Chat sync error:", error);
+            });
+        }
+
+        function listenToSettings() {
+            if (!db) return;
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'main_config');
+            onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    adminSettings = {
+                        adminPin: data.adminPin || adminSettings.adminPin || '2026',
+                        liveStatus: data.liveStatus || adminSettings.liveStatus || 'online',
+                        noticeActive: Boolean(data.noticeActive),
+                        noticeText: data.noticeText || '',
+                        profileSubtitle: data.profileSubtitle || adminSettings.profileSubtitle,
+                        payment: data.payment ? { ...adminSettings.payment, ...data.payment } : adminSettings.payment,
+                        links: data.links ? { ...adminSettings.links, ...data.links } : adminSettings.links,
+                        packages: Array.isArray(data.packages) && data.packages.length > 0 ? data.packages : adminSettings.packages,
+                        blockedIds: Array.isArray(data.blockedIds) ? data.blockedIds : adminSettings.blockedIds,
+                        customerTags: data.customerTags && typeof data.customerTags === 'object' ? data.customerTags : adminSettings.customerTags,
+                        customerNotes: data.customerNotes && typeof data.customerNotes === 'object' ? data.customerNotes : adminSettings.customerNotes
+                    };
+                    persistLocalSettings(adminSettings);
+                    applyGlobalSettingsUI();
+                    renderPackages();
+                    renderAdminPackagesEditor();
+                    renderBlockedList();
+                    updateStatsUI();
+                }
+            }, (err) => {
+                console.warn("Settings listener error:", err);
+            });
+        }
+
+        function renderCustomerMessages(messages) {
+            const listContainer = document.getElementById('cloudMessagesList');
+            const mainContainer = document.getElementById('messagesContainer');
+            if (!listContainer || !mainContainer) return;
+
+            listContainer.innerHTML = '';
+            messages.forEach(msg => {
+                const msgWrapper = document.createElement('div');
+                const timeString = msg.timeText || '';
+
+                if (msg.sender === 'user') {
+                    const senderName = (msg.senderName && msg.roomId === currentUser.uid) ? userProfile.name : (msg.senderName || userProfile.name);
+                    const senderAvatar = (msg.senderAvatar && msg.roomId === currentUser.uid) ? userProfile.avatar : (msg.senderAvatar || userProfile.avatar);
+
+                    msgWrapper.className = "flex items-end justify-end gap-2";
+                    msgWrapper.innerHTML = `
+                        <div class="bg-gradient-to-r from-pink-600 to-purple-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 max-w-[80%] shadow-md">
+                            <div class="text-[10px] text-pink-100/90 font-semibold mb-0.5 text-right">${escapeHTML(senderName)}</div>
+                            <p class="text-sm">${escapeHTML(msg.text)}</p>
+                            ${renderMediaAttachmentHTML(msg)}
+                            <span class="text-[10px] text-white/70 block text-right mt-1">${timeString} ✓✓</span>
+                        </div>
+                        <img src="${escapeAttr(senderAvatar)}"
+                             onerror="this.src='https://placehold.co/150x150/311042/f472b6?text=U'"
+                             alt="${escapeAttr(senderName)}"
+                             class="w-7 h-7 rounded-full object-cover border border-pink-400/60 shrink-0 mb-0.5">
+                    `;
+                } else {
+                    const replyAvatar = msg.hostAvatar || activeHostProfile.avatar;
+                    msgWrapper.className = "flex items-start gap-2.5";
+                    msgWrapper.innerHTML = `
+                        <img src="${escapeAttr(replyAvatar)}"
+                             onerror="this.src='https://placehold.co/150x150/2e1065/f472b6?text=Nabila'"
+                             alt="${escapeAttr(msg.hostName || activeHostProfile.name)}"
+                             class="w-8 h-8 rounded-full object-cover mt-1 shrink-0">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl rounded-tl-none px-4 py-2.5 max-w-[80%]">
+                            <p class="text-sm text-white">${escapeHTML(msg.text)}</p>
+                            <span class="text-[10px] text-white/40 block mt-1">${timeString}</span>
+                        </div>
+                    `;
+                }
+                listContainer.appendChild(msgWrapper);
+            });
+
+            mainContainer.scrollTop = mainContainer.scrollHeight;
+        }
+
+        function renderAdminInbox(sortedMessages) {
+            const container = document.getElementById('adminThreadsContainer');
+            if (!container) return;
+
+            const searchQuery = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('adminStatusFilter')?.value || 'ALL';
+
+            const roomsMap = {};
+            sortedMessages.forEach(msg => {
+                const rId = msg.roomId || 'guest';
+                if (!roomsMap[rId]) {
+                    roomsMap[rId] = {
+                        roomId: rId,
+                        customerName: msg.senderName || `কাস্টমার #${rId.slice(0, 6).toUpperCase()}`,
+                        customerAvatar: msg.senderAvatar || presetAvatars[0].url,
+                        hostName: msg.hostName || 'নাবিলা',
+                        lastMessage: msg.text,
+                        lastTime: msg.timeText || '',
+                        lastSender: msg.sender,
+                        updatedAt: msg.createdAt || 0
+                    };
+                } else {
+                    if (msg.sender === 'user' && msg.senderName) roomsMap[rId].customerName = msg.senderName;
+                    if (msg.sender === 'user' && msg.senderAvatar) roomsMap[rId].customerAvatar = msg.senderAvatar;
+                    if (msg.hostName) roomsMap[rId].hostName = msg.hostName;
+                    if ((msg.createdAt || 0) >= roomsMap[rId].updatedAt) {
+                        roomsMap[rId].lastMessage = msg.text;
+                        roomsMap[rId].lastTime = msg.timeText || '';
+                        roomsMap[rId].lastSender = msg.sender;
+                        roomsMap[rId].updatedAt = msg.createdAt || 0;
+                    }
+                }
+            });
+
+            let roomsList = Object.values(roomsMap).sort((a, b) => b.updatedAt - a.updatedAt);
+
+            if (statusFilter !== 'ALL') {
+                roomsList = roomsList.filter(r => ((adminSettings.customerTags && adminSettings.customerTags[r.roomId]) || 'New') === statusFilter);
+            }
+            if (searchQuery) {
+                roomsList = roomsList.filter(r =>
+                    r.customerName.toLowerCase().includes(searchQuery) ||
+                    r.roomId.toLowerCase().includes(searchQuery) ||
+                    (r.hostName || '').toLowerCase().includes(searchQuery) ||
+                    (r.lastMessage || '').toLowerCase().includes(searchQuery)
+                );
+            }
+
+            if (roomsList.length === 0) {
+                container.innerHTML = `<div class="text-center text-white/40 text-xs py-12">কোনো কাস্টমার থ্রেড পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            const blockedSet = new Set(adminSettings.blockedIds || []);
+            container.innerHTML = roomsList.map(room => {
+                const isUnread = room.lastSender === 'user';
+                const tag = (adminSettings.customerTags && adminSettings.customerTags[room.roomId]) || 'New';
+                const note = (adminSettings.customerNotes && adminSettings.customerNotes[room.roomId]) || '';
+                const isRoomBlocked = blockedSet.has(room.roomId);
+
+                return `
+                    <div onclick="openAdminConversation('${escapeAttr(room.roomId)}')"
+                         class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 border ${isRoomBlocked ? 'border-red-500/50' : (isUnread ? 'border-pink-500/50' : 'border-white/10')} flex items-center justify-between cursor-pointer transition">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <img src="${escapeAttr(room.customerAvatar)}"
+                                 onerror="this.src='https://placehold.co/150x150/311042/f472b6?text=U'"
+                                 alt="${escapeAttr(room.customerName)}"
+                                 class="w-10 h-10 rounded-full object-cover border border-pink-400/50 shrink-0">
+                            <div class="overflow-hidden">
+                                <h4 class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
+                                    <span>${escapeHTML(room.customerName)}</span>
+                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-200 border border-pink-400/30">${escapeHTML(room.hostName)}</span>
+                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 border border-purple-400/30">${escapeHTML(tag)}</span>
+                                    ${isRoomBlocked ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-red-500/30 text-red-200">Blocked</span>' : ''}
+                                    ${isUnread ? '<span class="w-2 h-2 rounded-full bg-pink-500 animate-ping shrink-0"></span>' : ''}
+                                </h4>
+                                <p class="text-[11px] text-white/60 truncate mt-0.5">
+                                    ${room.lastSender === 'nabila' ? 'আপনি: ' : ''}${escapeHTML(room.lastMessage)}
+                                </p>
+                                ${note ? `<p class="text-[10px] text-amber-200/80 truncate mt-0.5">📝 ${escapeHTML(note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0 ml-2">
+                            <span class="text-[10px] text-white/40 block">${room.lastTime}</span>
+                            <span class="text-[10px] text-pink-400 font-medium">রিপ্লাই দিন →</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.openAdminConversation = function(roomId) {
+            selectedCustomerId = roomId;
+            const latestCustomerMsg = [...allMessages]
+                .reverse()
+                .find(m => m.roomId === roomId && m.sender === 'user');
+            const displayCustomerName = (latestCustomerMsg && latestCustomerMsg.senderName)
+                ? latestCustomerMsg.senderName
+                : `কাস্টমার #${roomId.slice(0, 6).toUpperCase()}`;
+
+            const statusSelect = document.getElementById('customerStatusSelect');
+            if (statusSelect) {
+                statusSelect.value = (adminSettings.customerTags && adminSettings.customerTags[roomId]) || 'New';
+            }
+
+            const noteInput = document.getElementById('customerPrivateNoteInput');
+            if (noteInput) {
+                noteInput.value = (adminSettings.customerNotes && adminSettings.customerNotes[roomId]) || '';
+            }
+
+            document.getElementById('adminThreadsContainer').classList.add('hidden');
+            document.getElementById('adminInboxFilterBar').classList.add('hidden');
+            document.getElementById('adminTabsBar').classList.add('hidden');
+            document.getElementById('adminChatThreadContainer').classList.remove('hidden');
+            document.getElementById('adminBackBtn').classList.remove('hidden');
+            document.getElementById('adminHeaderTitle').textContent = displayCustomerName;
+            document.getElementById('adminHeaderSub').textContent = `ID: ${roomId}`;
+            refreshMessagesUI();
+        };
+
+        window.closeAdminConversation = function() {
+            selectedCustomerId = null;
+            document.getElementById('adminChatThreadContainer').classList.add('hidden');
+            document.getElementById('adminThreadsContainer').classList.remove('hidden');
+            document.getElementById('adminInboxFilterBar').classList.remove('hidden');
+            document.getElementById('adminTabsBar').classList.remove('hidden');
+            document.getElementById('adminBackBtn').classList.add('hidden');
+            document.getElementById('adminHeaderTitle').innerHTML = `<i class="fa-solid fa-user-shield text-pink-400"></i> নাবিলা অ্যাডমিন কন্ট্রোল`;
+            document.getElementById('adminHeaderSub').textContent = "ইনবক্স, পেমেন্ট, লিংক, রেট ও ব্লক নিয়ন্ত্রণ";
+        };
+
+        function renderAdminConversation(roomId, sortedMessages) {
+            const container = document.getElementById('adminMessagesList');
+            if (!container) return;
+            const threadMsgs = sortedMessages.filter(m => m.roomId === roomId);
+            container.innerHTML = '';
+
+            threadMsgs.forEach(msg => {
+                const div = document.createElement('div');
+                if (msg.sender === 'nabila') {
+                    div.className = "flex items-end justify-end gap-2";
+                    div.innerHTML = `
+                        <div class="bg-gradient-to-r from-pink-600 to-purple-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 max-w-[80%] shadow-md">
+                            <p class="text-sm">${escapeHTML(msg.text)}</p>
+                            ${renderMediaAttachmentHTML(msg)}
+                            <span class="text-[10px] text-white/70 block text-right mt-1">${msg.timeText || ''} (আপনি)</span>
+                        </div>
+                    `;
+                } else {
+                    const cAvatar = msg.senderAvatar || presetAvatars[0].url;
+                    const cName = msg.senderName || 'কাস্টমার';
+                    const hTag = msg.hostName ? ` • ${msg.hostName}` : '';
+                    div.className = "flex items-start gap-2.5";
+                    div.innerHTML = `
+                        <img src="${escapeAttr(cAvatar)}"
+                             onerror="this.src='https://placehold.co/150x150/311042/f472b6?text=U'"
+                             alt="${escapeAttr(cName)}"
+                             class="w-7 h-7 rounded-full object-cover border border-indigo-400/50 mt-1 shrink-0">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl rounded-tl-none px-4 py-2.5 max-w-[80%]">
+                            <div class="text-[10px] text-pink-300 font-semibold mb-0.5">${escapeHTML(cName)}${escapeHTML(hTag)}</div>
+                            <p class="text-sm text-white">${escapeHTML(msg.text)}</p>
+                            <span class="text-[10px] text-white/40 block mt-1">${msg.timeText || ''}</span>
+                        </div>
+                    `;
+                }
+                container.appendChild(div);
+            });
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.showToast = function(message, iconClass = "fa-circle-check text-green-400") {
+            const toast = document.getElementById('toastModal');
+            const toastText = document.getElementById('toastText');
+            const toastIcon = document.getElementById('toastIcon');
+            if (!toast || !toastText || !toastIcon) return;
+
+            toastText.textContent = message;
+            toastIcon.className = `fa-solid ${iconClass} text-lg`;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3500);
+        };
+
+        window.toggleRateModal = function(show) {
+            const modal = document.getElementById('rateModal');
+            if (!modal) return;
+            if (show) {
+                applyGlobalSettingsUI();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        };
+
+        window.selectPackage = function(pkgText) {
+            const method = document.getElementById('bookingPayMethod')?.value || '';
+            const trx = document.getElementById('bookingTrxId')?.value.trim() || '';
+            let extra = '';
+            if (method || trx) {
+                extra = ` [পেমেন্ট: ${method || 'উল্লেখ নেই'}${trx ? ` | TrxID: ${trx}` : ''}]`;
+            }
+            toggleRateModal(false);
+            toggleChatView(true);
+            sendQuickMessage(`আমি "${pkgText}" প্যাকেজটি নিতে চাই।${extra}`);
+        };
+
+        window.handleImoClick = function(event) {
+            event.preventDefault();
+            showToast("ইমু অ্যাপ ওপেন করা হচ্ছে...", "fa-solid fa-video text-cyan-400");
+            const imoDeepLink = "imo://profile/+8801954038547";
+            const webImoUrl = (adminSettings.links && adminSettings.links.imo) || "https://imo.im/";
+            try {
+                window.location.href = imoDeepLink;
+            } catch (e) {}
+            setTimeout(() => {
+                window.open(webImoUrl, "_blank", "noopener,noreferrer");
+            }, 1000);
+        };
+
+        window.toggleChatView = function(showChat) {
+            checkUserOrDeviceBlocked();
+            if (document.getElementById('blockedScreen') && !document.getElementById('blockedScreen').classList.contains('hidden')) {
+                return;
+            }
+
+            const homeView = document.getElementById('homeView');
+            const chatView = document.getElementById('chatView');
+            const unreadBadge = document.getElementById('unreadBadge');
+
+            if (showChat) {
+                homeView.classList.add('hidden');
+                chatView.classList.remove('hidden');
+                if (unreadBadge) unreadBadge.classList.add('hidden');
+                applyUserProfileUI();
+                refreshMessagesUI();
+            } else {
+                activeHostProfile = {
+                    name: 'নাবিলা',
+                    label: 'নাবিলা (Nabila)',
+                    avatar: baseHostAvatar
+                };
+                applyActiveHostUI();
+                chatView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+            }
+        };
+
+        window.sendQuickMessage = function(text) {
+            const input = document.getElementById('messageInput');
+            if (!input) return;
+            input.value = text;
+            window.handleSendMessage({ preventDefault: () => {} });
+        };
+
+        window.handleSendMessage = async function(event) {
+            event.preventDefault();
+            checkUserOrDeviceBlocked();
+            if (document.getElementById('blockedScreen') && !document.getElementById('blockedScreen').classList.contains('hidden')) {
+                return;
+            }
+
+            const input = document.getElementById('messageInput');
+            const rawText = input ? input.value.trim() : '';
+            const att = pendingAttachments.customer;
+            if (!rawText && !att) return;
+
+            const text = rawText || (att.mediaType === 'image' ? '📷 ছবি পাঠিয়েছেন' : att.mediaType === 'audio' ? '🎤 ভয়েস মেসেজ পাঠিয়েছেন' : '🎬 ভিডিও পাঠিয়েছেন');
+            if (input) input.value = '';
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+            const payload = {
+                roomId: currentUser.uid,
+                deviceId: deviceId,
+                hostName: activeHostProfile.name,
+                hostAvatar: activeHostProfile.avatar,
+                text: text,
+                mediaType: att ? att.mediaType : null,
+                mediaData: att ? att.mediaData : null,
+                sender: 'user',
+                senderName: userProfile.name,
+                senderAvatar: userProfile.avatar,
+                timeText: timeString,
+                createdAt: Date.now()
+            };
+            if (att) clearPendingAttachment('customer');
+
+            if (db && currentUser && auth && auth.currentUser) {
+                try {
+                    const messagesCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
+                    await addDoc(messagesCol, payload);
+                } catch (err) {
+                    console.error("Failed to send message:", err);
+                    showToast("Firestore Permission বা নেটওয়ার্কে সমস্যা হয়েছে।", "fa-circle-exclamation text-red-400");
+                }
+            } else {
+                allMessages.push({ id: `local-${Date.now()}`, ...payload });
+                persistLocalMessages(allMessages);
+                refreshMessagesUI();
+            }
+        };
+
+        window.handleAdminReply = async function(event) {
+            event.preventDefault();
+            if (!selectedCustomerId) return;
+            const input = document.getElementById('adminReplyInput');
+            const rawText = input ? input.value.trim() : '';
+            const att = pendingAttachments.admin;
+            if (!rawText && !att) return;
+
+            const text = rawText || (att.mediaType === 'image' ? '📷 ছবি পাঠিয়েছেন' : att.mediaType === 'audio' ? '🎤 ভয়েস মেসেজ পাঠিয়েছেন' : '🎬 ভিডিও পাঠিয়েছেন');
+            if (input) input.value = '';
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+            const latestMsgForRoom = [...allMessages]
+                .reverse()
+                .find(m => m.roomId === selectedCustomerId && m.hostName);
+            const targetHostName = (latestMsgForRoom && latestMsgForRoom.hostName)
+                ? latestMsgForRoom.hostName
+                : 'নাবিলা';
+            const targetHostAvatar = (latestMsgForRoom && latestMsgForRoom.hostAvatar)
+                ? latestMsgForRoom.hostAvatar
+                : baseHostAvatar;
+
+            const payload = {
+                roomId: selectedCustomerId,
+                hostName: targetHostName,
+                hostAvatar: targetHostAvatar,
+                text: text,
+                mediaType: att ? att.mediaType : null,
+                mediaData: att ? att.mediaData : null,
+                sender: 'nabila',
+                timeText: timeString,
+                createdAt: Date.now()
+            };
+            if (att) clearPendingAttachment('admin');
+
+            if (db && currentUser && auth && auth.currentUser) {
+                try {
+                    const messagesCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
+                    await addDoc(messagesCol, payload);
+                } catch (err) {
+                    console.error("Admin reply failed:", err);
+                    showToast("রিপ্লাই পাঠানো যায়নি।", "fa-circle-exclamation text-red-400");
+                }
+            } else {
+                allMessages.push({ id: `local-admin-${Date.now()}`, ...payload });
+                persistLocalMessages(allMessages);
+                refreshMessagesUI();
+            }
+        };
+
+
+        const pendingAttachments = {
+            customer: null,
+            admin: null
+        };
+
+        let activeRecorder = null;
+        let activeRecordTarget = null;
+        let recordedChunks = [];
+
+        function renderMediaAttachmentHTML(msg) {
+            if (!msg || !msg.mediaType || !msg.mediaData) return '';
+            const safeUrl = escapeAttr(msg.mediaData);
+            if (msg.mediaType === 'image') {
+                return `<div class="mt-1.5 mb-1"><img src="${safeUrl}" alt="ছবি" class="max-h-48 w-auto rounded-xl object-cover border border-white/20"></div>`;
+            }
+            if (msg.mediaType === 'audio') {
+                return `<div class="mt-1.5 mb-1"><audio controls src="${safeUrl}" class="max-w-full h-9"></audio></div>`;
+            }
+            if (msg.mediaType === 'video') {
+                return `<div class="mt-1.5 mb-1"><video controls playsinline src="${safeUrl}" class="max-h-48 w-full rounded-xl border border-white/20 bg-black"></video></div>`;
+            }
+            return '';
+        }
+
+        function updateAttachmentPreviewUI(target) {
+            const box = document.getElementById(target === 'admin' ? 'adminAttachmentPreview' : 'customerAttachmentPreview');
+            const content = document.getElementById(target === 'admin' ? 'adminAttachmentContent' : 'customerAttachmentContent');
+            if (!box || !content) return;
+
+            const att = pendingAttachments[target];
+            if (!att || !att.mediaData) {
+                box.classList.add('hidden');
+                content.innerHTML = '';
+                return;
+            }
+
+            if (att.mediaType === 'image') {
+                content.innerHTML = `<img src="${escapeAttr(att.mediaData)}" class="w-10 h-10 rounded-lg object-cover border border-pink-400/50 shrink-0"><span class="truncate font-medium">ছবি যুক্ত হয়েছে: ${escapeHTML(att.fileName || 'Photo')}</span>`;
+            } else if (att.mediaType === 'audio') {
+                content.innerHTML = `<i class="fa-solid fa-microphone text-emerald-300 text-sm shrink-0"></i><span class="truncate font-medium">ভয়েস যুক্ত হয়েছে: ${escapeHTML(att.fileName || 'Voice Note')}</span>`;
+            } else if (att.mediaType === 'video') {
+                content.innerHTML = `<i class="fa-solid fa-video text-purple-300 text-sm shrink-0"></i><span class="truncate font-medium">ভিডিও যুক্ত হয়েছে: ${escapeHTML(att.fileName || 'Video')}</span>`;
+            }
+            box.classList.remove('hidden');
+        }
+
+        window.clearPendingAttachment = function(target) {
+            pendingAttachments[target] = null;
+            updateAttachmentPreviewUI(target);
+            const prefix = target === 'admin' ? 'admin' : 'customer';
+            ['PicInput', 'VideoInput', 'AudioInput'].forEach(suffix => {
+                const el = document.getElementById(`${prefix}${suffix}`);
+                if (el) el.value = '';
+            });
+        };
+
+        window.handleMediaFileSelected = function(event, target, mediaType) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            const maxBytes = mediaType === 'image' ? 2 * 1024 * 1024 : 5 * 1024 * 1024;
+            if (file.size > maxBytes) {
+                showToast(
+                    mediaType === 'image' ? "ছবির সাইজ ২ MB এর কম রাখুন।" : "ভয়েস/ভিডিও ফাইলের সাইজ ৫ MB এর কম রাখুন।",
+                    "fa-circle-exclamation text-amber-400"
+                );
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(loadEvt) {
+                if (loadEvt.target && typeof loadEvt.target.result === 'string') {
+                    pendingAttachments[target] = {
+                        mediaType: mediaType,
+                        mediaData: loadEvt.target.result,
+                        fileName: file.name || mediaType
+                    };
+                    updateAttachmentPreviewUI(target);
+                    showToast(
+                        mediaType === 'image' ? "ছবি প্রস্তুত হয়েছে, Send চাপুন।" :
+                        mediaType === 'audio' ? "ভয়েস ফাইল প্রস্তুত হয়েছে, Send চাপুন।" :
+                        "ভিডিও প্রস্তুত হয়েছে, Send চাপুন।",
+                        "fa-circle-check text-green-400"
+                    );
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.toggleVoiceRecording = async function(target) {
+            const btn = document.getElementById(target === 'admin' ? 'adminVoiceBtn' : 'customerVoiceBtn');
+
+            if (activeRecorder && activeRecorder.state === 'recording') {
+                activeRecorder.stop();
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                const audioInp = document.getElementById(target === 'admin' ? 'adminAudioInput' : 'customerAudioInput');
+                if (audioInp) audioInp.click();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordedChunks = [];
+                activeRecordTarget = target;
+                activeRecorder = new MediaRecorder(stream);
+
+                activeRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) {
+                        recordedChunks.push(e.data);
+                    }
+                };
+
+                activeRecorder.onstop = () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    if (btn) {
+                        btn.classList.remove('bg-red-500/40', 'border-red-400', 'animate-pulse');
+                        btn.innerHTML = '<i class="fa-solid fa-microphone text-sm"></i>';
+                    }
+                    const blob = new Blob(recordedChunks, { type: activeRecorder.mimeType || 'audio/webm' });
+                    const finishedTarget = activeRecordTarget || target;
+                    activeRecorder = null;
+                    activeRecordTarget = null;
+
+                    if (blob.size > 0) {
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                            if (typeof reader.result === 'string') {
+                                pendingAttachments[finishedTarget] = {
+                                    mediaType: 'audio',
+                                    mediaData: reader.result,
+                                    fileName: 'Voice Message'
+                                };
+                                updateAttachmentPreviewUI(finishedTarget);
+                                showToast("ভয়েস রেকর্ড সম্পন্ন হয়েছে, Send চাপুন।", "fa-microphone text-emerald-300");
+                            }
+                        };
+                        reader.readAsDataURL(blob);
+                    }
+                };
+
+                activeRecorder.start();
+                if (btn) {
+                    btn.classList.add('bg-red-500/40', 'border-red-400', 'animate-pulse');
+                    btn.innerHTML = '<i class="fa-solid fa-stop text-sm text-red-200"></i>';
+                }
+                showToast("ভয়েস রেকর্ড হচ্ছে... শেষ হলে Stop আইকনে চাপুন।", "fa-microphone text-red-300");
+            } catch (err) {
+                console.warn("Mic permission fallback:", err);
+                const audioInp = document.getElementById(target === 'admin' ? 'adminAudioInput' : 'customerAudioInput');
+                if (audioInp) audioInp.click();
+            }
+        };
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>'"]/g,
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/["'<>]/g,
+                tag => ({
+                    '"': '&quot;',
+                    "'": '&#39;',
+                    '<': '&lt;',
+                    '>': '&gt;'
+                }[tag] || tag)
+            );
+        }
+
+        renderExtraChatProfilesGrid();
+        applyActiveHostUI();
+        applyGlobalSettingsUI();
+        renderPackages();
+        renderPresetAvatars();
+        applyUserProfileUI();
+        refreshMessagesUI();
+    </script>
+</body>
+</html>
